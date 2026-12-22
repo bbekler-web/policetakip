@@ -12,8 +12,11 @@ Yalnızca sesi ve zaman çizelgesini üretmek için `--sadece-ses` ekleyin.
 Gerekenler: Python 3 + numpy, Node + Playwright (Chromium), ffmpeg, Inter ve Noto Color Emoji yazı tipleri.
 Google Text-to-Speech anahtarı gerekiyorsa `GOOGLE_API_KEY` ortam değişkeninden okunur; dosyaya yazmayın.
 
-- `motor/karakterler.js`: sabit kadro, pozlar (`POZ`) ve mimikler (`MIMIK`)
-- `motor/motor.js`: ofis, kamera, telefon ekranı, jenerik, bitiş ekranı, kapak
+- `karakterler/`: sabit kadro. `referans.webp` onaylı referans seti; PNG'ler ondan ayrılmış baş, gövde ve bacak katmanları, `parcalar.json` ölçüleri
+- `motor/karakterler.js`: pozlar (`POZ`), konuşma, göz ve aksesuarlar
+- `motor/motor.js`: ofis, kamera, telefon ekranı, simit, jenerik, bitiş ekranı, kapak
 - `uret.py`: karakter sesleri (`SES`), efektler, müzik, miksaj
 
-Yeni bölüm için `01.json` dosyasını örnek alın. Telefon ekranındaki mesajlar ve kapak yazısı şu an 1. bölüme özeldir (`sohbet` ve `kapak`).
+**Üretim standardı:** her bölümde aynı yüz, saç, kıyafet, renk paleti ve vücut oranları. Yalnızca mimikler ve hareketler değişir. Simit her bölümde bir kez görünür.
+
+Yeni bölüm için `01.json` dosyasını örnek alın. Kapak yazısı şu an 1. bölüme özeldir (`kapak`).

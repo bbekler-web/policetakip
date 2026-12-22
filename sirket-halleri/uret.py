@@ -2,13 +2,14 @@
 """Bölüm üretir: python3 uret.py bolumler/01.json [--sadece-ses]"""
 import base64, hashlib, json, os, pathlib, subprocess, sys, urllib.request, wave
 import numpy as np
+from concurrent.futures import ThreadPoolExecutor
 K = pathlib.Path(__file__).parent; SR = 48000; FPS = 25
 SES = {  # sabit sesler: (Google sesi, hız)
     'rifat': ('tr-TR-Chirp3-HD-Orus', 0.95), 'selin': ('tr-TR-Chirp3-HD-Kore', 1.05),
     'burak': ('tr-TR-Chirp3-HD-Puck', 1.1), 'nermin': ('tr-TR-Chirp3-HD-Gacrux', 0.98),
     'hayri': ('tr-TR-Chirp3-HD-Algenib', 0.92)}
 
-def seslendir(kim, metin):
+def seslendir(kim, metin, tiz=1.):
     ad, hiz = SES[kim]
     f = K / 'cikti/ses' / (hashlib.sha1(f'{ad}|{hiz}|{metin}'.encode()).hexdigest()[:16] + '.wav')
     if not f.exists():
@@ -24,6 +25,7 @@ def seslendir(kim, metin):
     if not len(d): raise SystemExit(f'Sessiz ses dosyası: {metin}')
     a = a[max(0, d[0] - 1500):d[-1] + 4000]
     ses = a[np.abs(a) > .02]
+    if tiz != 1: a = np.interp(np.arange(0, len(a) - 1, tiz), np.arange(len(a)), a)  # panikte incelen ses
     return np.clip(a * 0.13 / np.sqrt(np.mean(ses ** 2)), -.95, .95)
 
 # --- sentezlenmiş efektler ve müzik (telifsiz, hepsi burada üretilir) ---
@@ -74,6 +76,31 @@ def efekt(ad):
         for _ in range(420): ekle(b, alcak(R.normal(size=n), 4) * np.exp(-np.arange(n) / 210), R.random() * 2.9, .1 + .16 * R.random())
         return b * np.minimum(1, (3.2 - T(3.2)) * 1.5)[:len(b)] * .8
     if ad == 'cizik': return np.concatenate([supur(400, 2600, .12), supur(2600, 200, .28)]) * R.normal(1, .5, int(.12 * SR) + int(.28 * SR)) * .22
+    if ad == 'gicirti2': return efekt('gicirti')[:int(.45 * SR)]
+    if ad == 'kapan': t = T(.2); return (sin(170, t) + alcak(R.normal(size=len(t)), 6) * .6) * np.exp(-t * 38) * .55
+    if ad == 'kosma':
+        b = np.zeros(int(1.1 * SR))
+        for i in range(11): ekle(b, nota(84 + (i % 2) * 3, .09), i * .095, .35)
+        return b
+    if ad == 'kayma': return supur(420, 1500, .75) * .14 * np.minimum(1, (.75 - T(.75)) * 12)
+    if ad == 'kayma2': return supur(900, 350, .6) * .12 * np.minimum(1, (.6 - T(.6)) * 12)
+    if ad == 'cir':  # cırcır böceği
+        t = T(1.2); return sin(4300, t) * (np.sin(2 * np.pi * 34 * t) > 0) * ((t % .6) < .28) * .05
+    if ad == 'parilti':
+        b = np.zeros(int(1.3 * SR))
+        for i, m in enumerate((84, 88, 91, 96, 100, 103)): ekle(b, nota(m, .6), i * .07, .22)
+        return b
+    if ad == 'supriz':
+        b = np.zeros(int(1.2 * SR))
+        for m in (60, 64, 67, 72, 76): ekle(b, nota(m, 1.1, 'pirinc'), 0, .17)
+        return b
+    if ad == 'gok': t = T(2.2); return alcak(alcak(R.normal(size=len(t)), 90), 40) * np.exp(-t * 1.7) * (1 + .6 * np.sin(2 * np.pi * 5 * t)) * 5.5
+    if ad == 'tiktak':
+        b = np.zeros(int(2 * SR))
+        for i in range(7): ekle(b, nota(91 if i % 2 else 86, .08), i * .27, .5)
+        return b
+    if ad == 'inleme': t = T(1.6); return np.sign(np.sin(2 * np.pi * np.cumsum(190 - 60 * t + 14 * np.sin(2 * np.pi * 5 * t)) / SR)) * np.sin(np.pi * t / 1.6) * .06
+    if ad == 'sus': t = T(.6); x = R.normal(size=len(t)); return (x - alcak(x, 5)) * np.sin(np.pi * t / .6) * .14
     raise SystemExit('Bilinmeyen efekt: ' + ad)
 
 def muzik(tur, s):
@@ -111,10 +138,12 @@ def main():
     yol = pathlib.Path(sys.argv[1]); B = json.loads(yol.read_text()); no = yol.stem
     cik = K / 'cikti'; cik.mkdir(exist_ok=True)
     t = 0; sahne = 0; sesler = []; srt = []; muz = []
+    with ThreadPoolExecutor(6) as h:  # sesleri paralel indir
+        list(h.map(lambda b: seslendir(b['say'], b['text']), [b for b in B['beats'] if b.get('say')]))
     for b in B['beats']:
         sahne = b.setdefault('scene', sahne); b['t'] = round(t, 4); b['pre'] = .12
         if b.get('say'):
-            a = seslendir(b['say'], b['text'])
+            a = seslendir(b['say'], b['text'], b.get('tiz', 1))
             for k in b.get('koro', []):
                 x = seslendir(k, b['text']); m = max(len(a), len(x)); a = np.pad(a, (0, m - len(a))) * .85 + np.pad(x, (0, m - len(x))) * .7
             sesler.append((t + b['pre'], a)); h = SR // FPS
