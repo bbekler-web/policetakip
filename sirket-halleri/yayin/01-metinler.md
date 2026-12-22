@@ -105,8 +105,18 @@ Sizin patron en son hangi sözü unuttu? 😄 En iyi cevap Hayri Abi'den helva k
 **Shorts başlığı**
 
 ```
-"Benden sil"e bastı 😱 #shorts
+Patronu yanlış grupta çekiştirirsen... 😱 #shorts
 ```
+
+**Shorts açıklaması**
+
+```
+Mesajı sildi. Ama sadece kendinden. Peki patron hakkında ne yazmıştı? Cevabı 1. bölümde!
+
+#ŞirketHalleri #OfisKomedisi #shorts
+```
+
+**Shorts "İlgili video" alanı:** 1. bölüm
 
 ## 4. Birinci bölümün çevirileri
 

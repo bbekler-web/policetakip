@@ -4,7 +4,7 @@ const require=createRequire(import.meta.url);let pw;try{pw=require('playwright')
 const dir=path.dirname(fileURLToPath(import.meta.url)),[tl,out,...arg]=process.argv.slice(2),TL=JSON.parse(fs.readFileSync(tl));
 const kd=path.join(dir,'../karakterler'),META=JSON.parse(fs.readFileSync(path.join(kd,'parcalar.json'))),DATA=Object.fromEntries(Object.keys(META).map(n=>[n,'data:image/png;base64,'+fs.readFileSync(path.join(kd,n+'.png')).toString('base64')]));
 const br=await pw.chromium.launch();
-async function sayfa(){const p=await br.newPage();p.on('pageerror',e=>{console.error(e);process.exit(1)});await p.setContent('<canvas id=k width=1920 height=1080></canvas>');
+async function sayfa(){const p=await br.newPage();p.on('pageerror',e=>{console.error(e);process.exit(1)});await p.setContent(TL.dikey?'<canvas id=k width=1080 height=1920></canvas>':'<canvas id=k width=1920 height=1080></canvas>');
   for(const f of['karakterler.js','motor.js'])await p.addScriptTag({path:path.join(dir,f)});
   await p.evaluate(([M,D])=>yukle(M,D),[META,DATA]);
   await p.evaluate(TL=>{window.TL=TL;window.c=k.getContext('2d',{willReadFrequently:true});window.al=(t,q=.93)=>{ciz(c,TL,t);return k.toDataURL('image/jpeg',q).slice(23)}},TL);return p}

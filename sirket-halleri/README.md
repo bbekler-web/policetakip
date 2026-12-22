@@ -22,4 +22,6 @@ Google Text-to-Speech anahtarı gerekiyorsa `GOOGLE_API_KEY` ortam değişkenind
 
 **Üretim standardı:** her bölümde aynı yüz, saç, kıyafet, renk paleti ve vücut oranları. Yalnızca mimikler ve hareketler değişir. Simit her bölümde bir kez görünür.
 
+Shorts: bölüm dosyasında `"dikey": true` olunca video 1080x1920 çizilir, ekrana altyazı basılır (`bolumler/01-short.json`).
+
 Yeni bölüm için `01.json` dosyasını örnek alın. Kapak yazısı şu an 1. bölüme özeldir (`kapak`).

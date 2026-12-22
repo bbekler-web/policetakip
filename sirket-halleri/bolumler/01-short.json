@@ -1,0 +1,444 @@
+{
+ "no": 1,
+ "dikey": true,
+ "baslik": [
+  "PATRONU YANLIŞ GRUPTA",
+  "ÇEKİŞTİRİRSEN..."
+ ],
+ "sonraki": "",
+ "soru": "PATRON HAKKINDA|NE YAZDI?",
+ "beats": [
+  {
+   "scene": 1,
+   "bekle": 0.7,
+   "cam": {
+    "x": 1165,
+    "y": 540,
+    "z": 1
+   },
+   "muzik": "yok",
+   "efekt": [
+    [
+     "klavye",
+     0.1
+    ]
+   ],
+   "set": {
+    "selin": {
+     "on": true,
+     "x": 420,
+     "poz": "notr",
+     "look": "down"
+    },
+    "burak": {
+     "on": true,
+     "x": 960,
+     "poz": "bezgin",
+     "ek": [
+      "simit"
+     ],
+     "look": "cam",
+     "yon": 1
+    },
+    "nermin": {
+     "on": true,
+     "x": 1370,
+     "poz": "notr",
+     "look": "down"
+    }
+   }
+  },
+  {
+   "bekle": 1.1,
+   "cam": {
+    "x": 1165,
+    "y": 540,
+    "z": 1
+   },
+   "shake": 10,
+   "muzik": "gerilim",
+   "efekt": [
+    [
+     "bildirim",
+     0
+    ],
+    [
+     "bildirim",
+     0.18
+    ],
+    [
+     "bildirim",
+     0.34
+    ],
+    [
+     "bildirim",
+     0.5
+    ],
+    [
+     "bildirim",
+     0.66
+    ]
+   ],
+   "set": {
+    "nermin": {
+     "poz": "sok",
+     "look": "cam"
+    },
+    "selin": {
+     "poz": "ciddi",
+     "look": "cam"
+    }
+   }
+  },
+  {
+   "bekle": 1.0,
+   "cam": {
+    "x": 1165,
+    "y": 540,
+    "z": 1
+   },
+   "focus": "burak",
+   "push": 0.3,
+   "set": {
+    "selin": {
+     "look": "burak"
+    },
+    "nermin": {
+     "look": "burak"
+    },
+    "burak": {
+     "poz": "bezgin",
+     "look": "cam",
+     "yon": 1
+    }
+   }
+  },
+  {
+   "bekle": 1.2,
+   "cam": "burak@2.1",
+   "efekt": [
+    [
+     "boing",
+     0.05
+    ],
+    [
+     "dusus",
+     0.35
+    ]
+   ],
+   "set": {
+    "burak": {
+     "poz": "sok",
+     "ek": [
+      "ter"
+     ],
+     "look": "cam",
+     "yon": 1
+    }
+   },
+   "simit": [
+    [
+     0,
+     1000,
+     560,
+     "dus",
+     0.72
+    ],
+    [
+     0.6,
+     1080,
+     1010,
+     "sek",
+     0.8
+    ],
+    [
+     1.0,
+     1190,
+     1010,
+     "yuv",
+     0.9
+    ]
+   ]
+  },
+  {
+   "say": "selin",
+   "cam2": true,
+   "isim": "selin",
+   "text": "Burak, patron hakkında yazdığı şeyi şirket grubuna attı.",
+   "ara": 0.25,
+   "set": {
+    "selin": {
+     "poz": "notr",
+     "look": null
+    }
+   }
+  },
+  {
+   "say": "selin",
+   "cam2": true,
+   "cam": "selin@2.2",
+   "text": "Üstelik bugün zam açıklanacaktı.",
+   "ara": 0.6,
+   "set": {
+    "selin": {
+     "poz": "ciddi",
+     "yon": 1,
+     "look": "cam"
+    }
+   }
+  },
+  {
+   "bekle": 2.4,
+   "insert": "sohbet",
+   "yazan": "Rıfat Bey",
+   "serit": "RIFAT BEY YAZIYOR",
+   "titret": true,
+   "efekt": [
+    [
+     "vuus",
+     0
+    ],
+    [
+     "dramatik",
+     0.3
+    ],
+    [
+     "klavye",
+     0.8
+    ],
+    [
+     "klavye",
+     1.6
+    ]
+   ],
+   "mesajlar": [
+    {
+     "k": "Nermin Hanım",
+     "s": [
+      "Günaydın mesai arkadaşlarım"
+     ]
+    },
+    {
+     "k": "Burak",
+     "s": [
+      "Patron zam sözünü yine",
+      "unuttu şimdi buraya"
+     ],
+     "gizli": true
+    }
+   ]
+  },
+  {
+   "scene": 2,
+   "say": "burak",
+   "isim": "burak",
+   "muzik": "fon",
+   "text": "Sakin! O iş bende. Sildim.",
+   "to": "selin",
+   "ara": 0.35,
+   "set": {
+    "burak": {
+     "poz": "mutlu",
+     "ek": [
+      "ter"
+     ],
+     "look": null
+    },
+    "selin": {
+     "poz": "parmak",
+     "look": null
+    },
+    "nermin": {
+     "poz": "notr",
+     "look": null
+    }
+   }
+  },
+  {
+   "say": "selin",
+   "to": "burak",
+   "text": "Herkesten sil mi dedin, benden sil mi?",
+   "ara": 0.3,
+   "set": {
+    "selin": {
+     "poz": "parmak"
+    }
+   }
+  },
+  {
+   "bekle": 1.7,
+   "insert": "sohbet",
+   "sil": true,
+   "efekt": [
+    [
+     "vuus",
+     0
+    ],
+    [
+     "tik",
+     0.75
+    ]
+   ],
+   "mesajlar": [
+    {
+     "k": "Nermin Hanım",
+     "s": [
+      "Günaydın mesai arkadaşlarım"
+     ]
+    },
+    {
+     "k": "Burak",
+     "s": [
+      "Patron zam sözünü yine",
+      "unuttu şimdi buraya"
+     ],
+     "gizli": true
+    }
+   ]
+  },
+  {
+   "bekle": 1.9,
+   "cam": "burak@2",
+   "push": 0.35,
+   "muzik": "yok",
+   "efekt": [
+    [
+     "cir",
+     0.3
+    ]
+   ],
+   "set": {
+    "burak": {
+     "poz": "saskin",
+     "look": "cam",
+     "kucuk": 0.6
+    }
+   }
+  },
+  {
+   "say": "burak",
+   "cam": "burak@2.6",
+   "text": "Benden.",
+   "ara": 0.6,
+   "set": {
+    "burak": {
+     "look": "cam"
+    }
+   }
+  },
+  {
+   "say": "selin",
+   "to": "burak",
+   "muzik": "fon",
+   "text": "Tebrikler. Mesajı göremeyen tek kişi sensin.",
+   "ara": 0.4,
+   "set": {
+    "selin": {
+     "poz": "kahkaha"
+    },
+    "burak": {
+     "look": null,
+     "kucuk": 1
+    }
+   }
+  },
+  {
+   "say": "burak",
+   "to": "selin",
+   "cam": "burak",
+   "tiz": 1.06,
+   "text": "O zaman mesajı yukarı iteriz! Gruba bir şey yazın!",
+   "ara": 0.3,
+   "set": {
+    "burak": {
+     "poz": "panik",
+     "titre": true
+    },
+    "selin": {
+     "poz": "notr"
+    }
+   }
+  },
+  {
+   "bekle": 2.7,
+   "insert": "sohbet",
+   "efekt": [
+    [
+     "vuus",
+     0
+    ],
+    [
+     "bildirim",
+     0.5
+    ],
+    [
+     "parilti",
+     0.6
+    ]
+   ],
+   "mesajlar": [
+    {
+     "k": "Burak",
+     "s": [
+      "Patron zam sözünü yine",
+      "unuttu şimdi buraya"
+     ],
+     "gizli": true
+    },
+    {
+     "k": "Nermin Hanım",
+     "gul": true,
+     "s": [
+      "Hayırlı Cumalar"
+     ],
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "say": "selin",
+   "to": "nermin",
+   "text": "Nermin Hanım, bugün salı.",
+   "ara": 0.35,
+   "set": {
+    "selin": {
+     "poz": "ciddi"
+    },
+    "burak": {
+     "poz": "bezgin",
+     "titre": false
+    }
+   }
+  },
+  {
+   "say": "nermin",
+   "isim": "nermin",
+   "isimSag": true,
+   "to": "burak",
+   "cam": "nermin",
+   "text": "Burak cumayı göremeyebilir canım.",
+   "ara": 0.7,
+   "efekt": [
+    [
+     "boing",
+     2.7
+    ]
+   ],
+   "set": {
+    "nermin": {
+     "poz": "gulen"
+    },
+    "burak": {
+     "poz": "sok",
+     "look": "nermin"
+    }
+   }
+  },
+  {
+   "card": "son",
+   "gecis": true,
+   "bekle": 3.6,
+   "muzik": "jenerik"
+  }
+ ]
+}

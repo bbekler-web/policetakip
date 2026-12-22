@@ -172,7 +172,7 @@ def main():
     if '--sadece-ses' in sys.argv: return
     g = ['node', K / 'motor/goruntu.mjs', cik / f'{no}.zaman.json']
     subprocess.run(g + [cik / f'{no}.sessiz.mp4'], check=True)
-    subprocess.run(g + ['-', '--kapak', cik / f'{no}-kapak.png'], check=True)
+    if not B.get('dikey'): subprocess.run(g + ['-', '--kapak', cik / f'{no}-kapak.png'], check=True)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', cik / f'{no}.sessiz.mp4', '-i', cik / f'{no}.wav', '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
                     '-ar', '48000', '-ac', '2', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', cik / f'sirket-halleri-{no}.mp4'], check=True)
     print('Hazır:', cik / f'sirket-halleri-{no}.mp4')
