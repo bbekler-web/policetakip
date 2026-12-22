@@ -156,31 +156,31 @@ Estaba anunciando mi aumento, señor.
 Entonces el mensaje era verdad.
 
 38
-00:02:22,679 --> 00:02:28,874
+00:02:22,679 --> 00:02:28,575
 "Nermin, calcule el aumento de Burak sobre
-su sueldo antiguo. No notará la diferencia."
+su primer sueldo. No notará la diferencia."
 
 39
-00:02:31,799 --> 00:02:33,623
-Mi sueldo antiguo... ¿cuál era?
+00:02:31,479 --> 00:02:33,361
+Mi primer sueldo... ¿cuánto era?
 
 40
-00:02:35,559 --> 00:02:37,303
+00:02:35,280 --> 00:02:37,023
 Tranquilos. Lo borré.
 
 41
-00:02:37,719 --> 00:02:39,484
+00:02:37,439 --> 00:02:39,204
 ¿Para todos o solo para usted?
 
 42
-00:02:41,679 --> 00:02:42,679
+00:02:41,400 --> 00:02:42,400
 Para mí.
 
 43
-00:02:48,319 --> 00:02:49,824
+00:02:48,039 --> 00:02:49,544
 La helva sigue caliente.
 
 44
-00:02:52,740 --> 00:03:00,240
+00:02:52,460 --> 00:02:59,960
 [¿Cuál fue la última promesa que olvidó
 tu jefe? ¡Cuéntalo en los comentarios!]

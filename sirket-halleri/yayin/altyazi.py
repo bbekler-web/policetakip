@@ -42,8 +42,8 @@ Why was I shouting?
 You were announcing my raise, sir.
 Right! Consider it done!
 So the message was true.
-"Nermin, calculate Burak's raise from his old salary. He won't notice the difference."
-My old salary... which one was that?
+"Nermin, base Burak's raise on his very first salary. He won't notice the difference."
+My first salary... how much was it?
 Stay calm. I deleted it.
 For everyone, or for you?
 For me.
@@ -82,8 +82,8 @@ Warum hab ich gerade geschrien?
 Es ging um meine Gehaltserhöhung.
 Stimmt! Ist genehmigt!
 Die Nachricht hat also gestimmt.
-„Nermin, berechnen Sie Buraks Erhöhung vom alten Gehalt. Er merkt den Unterschied nicht.“
-Mein altes Gehalt ... welches war das?
+„Nermin, berechnen Sie Buraks Erhöhung von seinem allerersten Gehalt. Er merkt den Unterschied nicht.“
+Mein erstes Gehalt ... wie viel war das?
 Ganz ruhig. Ich hab's gelöscht.
 Für alle oder nur für Sie?
 Für mich.
@@ -122,8 +122,8 @@ Las tiene en la cabeza, señor.
 Estaba anunciando mi aumento, señor.
 ¡Cierto! ¡Concedido!
 Entonces el mensaje era verdad.
-"Nermin, calcule el aumento de Burak sobre su sueldo antiguo. No notará la diferencia."
-Mi sueldo antiguo... ¿cuál era?
+"Nermin, calcule el aumento de Burak sobre su primer sueldo. No notará la diferencia."
+Mi primer sueldo... ¿cuánto era?
 Tranquilos. Lo borré.
 ¿Para todos o solo para usted?
 Para mí.

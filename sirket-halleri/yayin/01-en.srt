@@ -159,31 +159,31 @@ Right! Consider it done!
 So the message was true.
 
 38
-00:02:22,679 --> 00:02:28,874
-"Nermin, calculate Burak's raise from his
-old salary. He won't notice the difference."
+00:02:22,679 --> 00:02:28,575
+"Nermin, base Burak's raise on his very first
+salary. He won't notice the difference."
 
 39
-00:02:31,799 --> 00:02:33,917
-My old salary... which one was that?
+00:02:31,479 --> 00:02:33,538
+My first salary... how much was it?
 
 40
-00:02:35,559 --> 00:02:37,303
+00:02:35,280 --> 00:02:37,023
 Stay calm. I deleted it.
 
 41
-00:02:37,719 --> 00:02:39,251
+00:02:37,439 --> 00:02:38,971
 For everyone, or for you?
 
 42
-00:02:41,679 --> 00:02:42,679
+00:02:41,400 --> 00:02:42,400
 For me.
 
 43
-00:02:48,319 --> 00:02:49,824
+00:02:48,039 --> 00:02:49,544
 The halva is still warm.
 
 44
-00:02:52,740 --> 00:03:00,240
+00:02:52,460 --> 00:02:59,960
 [What was the last promise your boss
 forgot? Tell us in the comments!]

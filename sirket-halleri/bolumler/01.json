@@ -75,9 +75,9 @@
   {"say":"selin","cam2":true,"muzik":"fon","text":"Mesaj doğruymuş.","ara":0.8,"set":{"selin":{"poz":"kahkaha","look":null},"burak":{"dy":0}}},
 
   {"scene":7,"bekle":1.3,"cam":"genis","muzik":"gerilim","efekt":[["bildirim",0],["bildirim",0.18],["bildirim",0.36],["bildirim",0.52]],"set":{"selin":{"poz":"ciddi","look":"down"},"burak":{"x":960,"snap":true,"layer":"back","dy":0,"poz":"saskin","look":"down"},"nermin":{"poz":"sok","look":"down"},"rifat":{"look":"down"}}},
-  {"say":"rifat","insert":"sohbet","kotu":true,"muzik":"yok","text":"Nermin Hanım, Burak'ın zam oranını eski maaşından hesaplayın. Kendisi farkı anlamaz.","ara":0.8,"efekt":[["vuus",0]],"mesajlar":[{"k":"Rıfat Bey","s":["Nermin Hanım, Burak'ın","zam oranını eski","maaşından hesaplayın.","Kendisi farkı anlamaz."],"buyuk":50}]},
+  {"say":"rifat","insert":"sohbet","kotu":true,"muzik":"yok","text":"Nermin Hanım, Burak'ın zammını ilk maaşından hesaplayın. Kendisi farkı anlamaz.","ara":0.8,"efekt":[["vuus",0]],"mesajlar":[{"k":"Rıfat Bey","s":["Nermin Hanım, Burak'ın","zammını ilk maaşından","hesaplayın.","Kendisi farkı anlamaz."],"buyuk":50}]},
   {"bekle":2.0,"cam":"genis","freeze":true,"focus":"rifat","efekt":[["cizik",0]],"set":{"selin":{"look":"rifat"},"burak":{"look":"rifat","poz":"sok"},"nermin":{"look":"rifat","poz":"parmak"},"rifat":{"poz":"sok","look":"cam","yon":-1}}},
-  {"say":"burak","to":"selin","cam":"burak@1.9","text":"Eski maaşım... hangisiydi?","ara":0.7,"set":{"burak":{"poz":"bezgin","look":null}}},
+  {"say":"burak","to":"selin","cam":"burak@1.9","text":"İlk maaşım... kaç liraydı?","ara":0.7,"set":{"burak":{"poz":"bezgin","look":null}}},
   {"bekle":1.1,"cam":"selin@2.1","efekt":[["boing",0.1]],"set":{"selin":{"poz":"notr","look":"cam","kafa":0.12}}},
   {"say":"rifat","konfetiBit":true,"muzik":"fon","cam":"rifat","to":"selin","text":"Sakin olun. Sildim.","ara":0.3,"set":{"rifat":{"poz":"sok","ek":["ter"],"look":null}}},
   {"say":"selin","to":"rifat","text":"Herkesten mi, sizden mi?","ara":0.3,"set":{"selin":{"poz":"parmak","kafa":0,"look":null}}},

@@ -141,26 +141,26 @@ Doğru! Yaptım gitti!
 Mesaj doğruymuş.
 
 35
-00:02:22,679 --> 00:02:28,874
-Nermin Hanım, Burak'ın zam oranını eski
-maaşından hesaplayın. Kendisi farkı anlamaz.
+00:02:22,679 --> 00:02:28,575
+Nermin Hanım, Burak'ın zammını ilk maaşından
+hesaplayın. Kendisi farkı anlamaz.
 
 36
-00:02:31,799 --> 00:02:33,608
-Eski maaşım... hangisiydi?
+00:02:31,479 --> 00:02:33,341
+İlk maaşım... kaç liraydı?
 
 37
-00:02:35,559 --> 00:02:37,303
+00:02:35,280 --> 00:02:37,023
 Sakin olun. Sildim.
 
 38
-00:02:37,719 --> 00:02:39,251
+00:02:37,439 --> 00:02:38,971
 Herkesten mi, sizden mi?
 
 39
-00:02:41,679 --> 00:02:42,679
+00:02:41,400 --> 00:02:42,400
 Benden.
 
 40
-00:02:48,319 --> 00:02:49,824
+00:02:48,039 --> 00:02:49,544
 Helva hâlâ sıcak.

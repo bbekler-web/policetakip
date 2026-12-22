@@ -161,31 +161,31 @@ Stimmt! Ist genehmigt!
 Die Nachricht hat also gestimmt.
 
 38
-00:02:22,679 --> 00:02:28,874
-„Nermin, berechnen Sie Buraks Erhöhung vom
-alten Gehalt. Er merkt den Unterschied nicht.“
+00:02:22,679 --> 00:02:28,679
+„Nermin, berechnen Sie Buraks Erhöhung von seinem
+allerersten Gehalt. Er merkt den Unterschied nicht.“
 
 39
-00:02:31,799 --> 00:02:34,034
-Mein altes Gehalt ... welches war das?
+00:02:31,479 --> 00:02:33,832
+Mein erstes Gehalt ... wie viel war das?
 
 40
-00:02:35,559 --> 00:02:37,383
+00:02:35,280 --> 00:02:37,104
 Ganz ruhig. Ich hab's gelöscht.
 
 41
-00:02:37,719 --> 00:02:39,251
+00:02:37,439 --> 00:02:38,971
 Für alle oder nur für Sie?
 
 42
-00:02:41,679 --> 00:02:42,679
+00:02:41,400 --> 00:02:42,400
 Für mich.
 
 43
-00:02:48,319 --> 00:02:49,824
+00:02:48,039 --> 00:02:49,544
 Das Helva ist noch warm.
 
 44
-00:02:52,740 --> 00:03:00,240
+00:02:52,460 --> 00:02:59,960
 [Welches Versprechen hat euer Chef zuletzt
 vergessen? Schreibt es in die Kommentare!]

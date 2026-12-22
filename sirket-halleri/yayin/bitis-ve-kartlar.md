@@ -2,7 +2,7 @@
 
 ## Bitiş ekranı (1. bölüm)
 
-Bitiş ekranı 2:51'de başlar, video 3:01'de biter. Öğeleri **2:52 – 3:01** arasına yerleştirin.
+Bitiş ekranı 2:51'de başlar, videonun sonuna kadar sürer. Öğeleri **2:52 ile videonun sonu** arasına yerleştirin.
 
 | Öğe | YouTube'da seçilecek tür | Yeri |
 |---|---|---|
