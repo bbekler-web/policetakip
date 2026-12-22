@@ -13,6 +13,7 @@ Gerekenler: Python 3 + numpy, Node + Playwright (Chromium), ffmpeg, Inter ve Not
 Google Text-to-Speech anahtarı gerekiyorsa `GOOGLE_API_KEY` ortam değişkeninden okunur; dosyaya yazmayın.
 
 - `karakterler/`: sabit kadro. `referans.webp` onaylı referans seti; PNG'ler ondan ayrılmış baş, gövde ve bacak katmanları, `parcalar.json` ölçüleri
+- `kanal/`: YouTube banner, profil resmi, yazılı logo ve filigran. `node motor/kanal.mjs` ile yeniden üretilir
 - `uretim/`: PNG'leri referans setinden kesen betikler (`kes.py`, `parca.py`). Kaynak olarak 4 kat büyütülmüş referans görseli `x4.png` ve `spr/kutu_ilk.json` ister; bölüm üretirken gerekmez
 - `motor/karakterler.js`: pozlar (`POZ`), konuşma, göz ve aksesuarlar
 - `motor/motor.js`: ofis, kamera, telefon ekranı, simit, jenerik, bitiş ekranı, kapak
