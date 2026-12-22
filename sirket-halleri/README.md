@@ -24,4 +24,6 @@ Google Text-to-Speech anahtarı gerekiyorsa `GOOGLE_API_KEY` ortam değişkenind
 
 Shorts: bölüm dosyasında `"dikey": true` olunca video 1080x1920 çizilir, ekrana altyazı basılır (`bolumler/01-short.json`).
 
+2. bölümün toplantı odası `motor/oda.js` dosyasında (`"mekan": "toplanti"`).
+
 Yeni bölüm için `01.json` dosyasını örnek alın. Kapak yazısı şu an 1. bölüme özeldir (`kapak`).

@@ -100,6 +100,10 @@ def efekt(ad):
         for i in range(7): ekle(b, nota(91 if i % 2 else 86, .08), i * .27, .5)
         return b
     if ad == 'inleme': t = T(1.6); return np.sign(np.sin(2 * np.pi * np.cumsum(190 - 60 * t + 14 * np.sin(2 * np.pi * 5 * t)) / SR)) * np.sin(np.pi * t / 1.6) * .06
+    if ad == 'horlama':
+        t = T(1.5); return alcak(R.normal(size=len(t)), 26) * (1 + .9 * np.sin(2 * np.pi * 27 * t)) * np.sin(np.pi * t / 1.5) ** 2 * .5
+    if ad == 'cakmak':
+        b = np.zeros(int(.5 * SR)); ekle(b, R.normal(size=2400) * np.exp(-np.arange(2400) / 500), 0, .2); ekle(b, alcak(R.normal(size=14000), 20) * np.exp(-np.arange(14000) / 5000), .07, .5); return b
     if ad == 'sus': t = T(.6); x = R.normal(size=len(t)); return (x - alcak(x, 5)) * np.sin(np.pi * t / .6) * .14
     raise SystemExit('Bilinmeyen efekt: ' + ad)
 
@@ -146,7 +150,7 @@ def main():
             a = seslendir(b['say'], b['text'], b.get('tiz', 1))
             for k in b.get('koro', []):
                 x = seslendir(k, b['text']); m = max(len(a), len(x)); a = np.pad(a, (0, m - len(a))) * .85 + np.pad(x, (0, m - len(x))) * .7
-            sesler.append((t + b['pre'], a)); h = SR // FPS
+            sesler.append((t + b['pre'], a * b.get('kisik', 1))); h = SR // FPS
             e = np.array([np.sqrt(np.mean(a[i:i + h] ** 2)) for i in range(0, len(a), h)])
             b['env'] = [round(float(v), 3) for v in np.clip((e - .015) / .17, 0, 1) ** .8]
             sn = len(a) / SR; srt.append((t + b['pre'], t + b['pre'] + sn, b['text'])); b['dur'] = b['pre'] + sn + b.get('ara', .3)

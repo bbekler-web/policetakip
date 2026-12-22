@@ -29,7 +29,7 @@ function res(c,n,s=1){const r=RES[n];c.drawImage(ZUM*s<.62?r.y:r.b,r.ox,r.oy,r.w
 function yuz(c,n,q,t){
   const r=RES[n];if(!r.agiz){res(c,n,r.s);return}
   const isir=q.ek?.includes('simit')&&n.includes('bezgin'),kon=!isir&&(q.konus||q.agizAc),[mx,my,rx,ry]=r.agiz,k=1/r.s;res(c,(kon||isir)&&RES[n+'_m']?n+'_m':n,r.s);
-  const f=q.yon,kp=(t*.29+q.faz)%1,bl=kp<.03?1:0;
+  const f=q.yon,kp=(t*.29+q.faz)%1,bl=kp<.03||q.ek?.includes('uyku')?1:0;
   for(const [x,y,ex,ey,px,py,pr] of r.goz){
     if(bl&&!q.gozAcik){c.save();c.beginPath();c.ellipse(x,y,ex-1,ey-1,0,0,7);c.fillStyle=`rgb(${r.ten})`;c.fill();c.beginPath();c.moveTo(x-ex+2,y+3);c.quadraticCurveTo(x,y+ey*.45,x+ex-2,y+3);c.strokeStyle=INK;c.lineWidth=7*k;c.lineCap='round';c.stroke();c.restore()}
     else if(pr){c.save();c.beginPath();c.ellipse(x,y,ex-2,ey-2,0,0,7);c.clip();const T=q.titre?Math.sin(t*60)*1.5:0,X=lerp(x,px,.5)+q.lx*f*ex*.42+T,Y=lerp(y,py,.6)+q.ly*ey*.45;c.fillStyle=INK;c.beginPath();c.ellipse(X,Y,pr*(q.kucuk||1),pr*1.12*(q.kucuk||1),0,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(X+pr*.3,Y-pr*.35,pr*.26,0,7);c.fill();c.restore()}}

@@ -47,7 +47,7 @@ function kamera(TL,b,t){
   if(b.glide&&i>0){const o=kameraHedef(TL,TL.beats[i-1],b.t),p=ease((t-b.t)/b.glide);k={x:lerp(o.x,k.x,p),y:lerp(o.y,k.y,p),z:lerp(o.z,k.z,p)}}
   k={...k};k.z*=1+.035*(t-b.t)/Math.max(b.dur,1.5)+(b.push||0)*ease((t-b.t)/b.dur);
   if(b.shake){const a=Math.exp(-(t-b.t)*4)*b.shake;k.x+=Math.sin(t*70)*a;k.y+=Math.cos(t*63)*a}
-  const hw=(TL.dikey?470:960)/k.z,hh=540/k.z;k.x=clamp(k.x,hw,1920-hw);k.y=clamp(k.y,hh,1080-hh);return k;
+  const hw=(TL.dikey?470:960)/k.z,hh=540/k.z;k.x=clamp(k.x,hw-(TL.mekan&&k.z>1.2?300:0),1920-hw);k.y=clamp(k.y,hh,1080-hh);return k;
 }
 function ofisCiz(c,t){
   let g=c.createLinearGradient(0,0,0,830);g.addColorStop(0,'#f7e3c4');g.addColorStop(1,'#f1cfa3');c.fillStyle=g;c.fillRect(0,0,1920,830);
@@ -71,9 +71,9 @@ function ofisCiz(c,t){
   // bitki
   shape(c,'#b8543a',poly(1392,832,1382,742,1482,742,1472,832));for(let i=0;i<7;i++){const a=-1.57+(i-3)*.38+Math.sin(t*.9+i)*.015;c.save();c.translate(1432,744);c.rotate(a);shape(c,i%2?'#4f9d5d':'#3d8650',ell(66,0,66,16),4);c.restore()}
 }
-function kapi(c,door){let g;
+function kapi(c,door,yazi=1){let g;
   shape(c,'#a86c3c',rr(1558,250,284,584,6));c.fillStyle='#4a3550';c.fillRect(1576,268,248,564);if(door>.01){g=c.createLinearGradient(1576,0,1824,0);g.addColorStop(0,'#ffefb8');g.addColorStop(1,'#caa36a');c.fillStyle=g;c.fillRect(1576,268,248,564)}
-  const w=248*(1-door*.86),sk=door*46;shape(c,'#cf8d50',poly(1824,268,1824-w,268-sk*.4,1824-w,832+sk*.5,1824,832));if(door<.6){const m=1824-w/2;c.save();c.translate(m,0);c.scale(w/248,1);shape(c,'#ffd75e',rr(-82,350,164,52,6),4);yaz(c,'ÇEKİNİZ',0,378,28,INK);shape(c,'#b87840',rr(-88,470,176,300,6),4);shape(c,'#ffd75e',ell(-100,590,12,12),4);c.restore()}
+  const w=248*(1-door*.86),sk=door*46;shape(c,'#cf8d50',poly(1824,268,1824-w,268-sk*.4,1824-w,832+sk*.5,1824,832));if(door<.6){const m=1824-w/2;c.save();c.translate(m,0);c.scale(w/248,1);shape(c,'#ffd75e',rr(-82,350,164,52,6),4);if(yazi)yaz(c,'ÇEKİNİZ',0,378,28,INK);else{c.fillStyle='#b8912f';for(let i=0;i<7;i++)c.fillRect(-58+i*17,370+(i%2)*3,12,13)}shape(c,'#b87840',rr(-88,470,176,300,6),4);shape(c,'#ffd75e',ell(-100,590,12,12),4);c.restore()}
   shape(c,'#2f9e4f',rr(1610,196,180,44,8),4);yaz(c,'ÇIKIŞ ➜',1700,219,25);
 }
 const ARKA={};
@@ -141,7 +141,7 @@ function bitis(c,TL,d,t){
   const u=d-3.5;if(u>0&&u<4)simit(c,560+u*215,1034,0,.72,1,t,1);
 }
 function ara(c,b,t){const d=t-b.t;c.fillStyle='#ffd21f';c.fillRect(0,0,1920,1080);c.save();c.translate(960,540);c.rotate(d*.15);c.fillStyle='#ffc000';for(let i=0;i<12;i++){c.rotate(Math.PI/6);c.beginPath();c.moveTo(0,0);c.lineTo(1300,-160);c.lineTo(1300,160);c.fill()}c.restore();
-  shape(c,'#fff',ell(960,360,190,190),14);c.save();c.translate(960,360);for(let i=0;i<12;i++){c.rotate(Math.PI/6);c.fillStyle=INK;c.fillRect(-5,-172,10,24)}for(const [v,l,w] of [[9,140,11],[.75,95,16]]){c.save();c.rotate(d*v);c.lineCap='round';c.lineWidth=w;c.strokeStyle=INK;c.beginPath();c.moveTo(0,20);c.lineTo(0,-l);c.stroke();c.restore()}c.restore();
+  shape(c,'#fff',ell(960,360,190,190),14);c.save();c.translate(960,360);for(let i=0;i<12;i++){c.rotate(Math.PI/6);c.fillStyle=INK;c.fillRect(-5,-172,10,24)}for(const [v,l,w] of [[9,140,11],[.75,95,16]]){c.save();c.rotate(d*v*(b.geri?-1:1));c.lineCap='round';c.lineWidth=w;c.strokeStyle=INK;c.beginPath();c.moveTo(0,20);c.lineTo(0,-l);c.stroke();c.restore()}c.restore();
   yaz(c,b.yazi,960,760,170,'#fff',{st:42});if(b.alt)yaz(c,b.alt,960,910,60,INK,{w:800})}
 function konfeti(c,TL,t){for(const s of TL.iz.confetti){if(t<s)continue;const fr=TL.iz.freeze.find(f=>f>=s);const kes=TL.iz.freeze.length&&TL.iz.freeze[0]<t?TL.iz.freeze[0]:t;if(TL.konfetiBit&&t>TL.konfetiBit)return;const a=kes-s;
   for(let i=0;i<190;i++){const y=-120-rnd(i)*620+a*(250+rnd(i+50)*150),x=rnd(i+99)*1920+Math.sin(a*3+i)*32;if(y>1060)continue;c.save();c.translate(x,y);c.rotate(a*5*(rnd(i+7)-.5)+i);c.scale(1,Math.cos(a*7+i)*.7+.3);c.fillStyle=['#e4574c','#ffd75e','#3bb273','#4f86e8','#c667d6'][i%5];c.fillRect(-9,-6,18,12);c.restore()}}}
@@ -149,7 +149,7 @@ function simitDurum(TL,t){let a=null,z=null;for(const k of TL.iz.simit){if(k.t<=
 function sahne(c,TL,b,t){
   const k=kamera(TL,b,t);ZUM=k.z*OLCEK;let door=0;for(const e of TL.iz.door)if(e.t<=t)door=lerp(door,e.v,ease((t-e.t)/(e.d||.01)));
   if(b.insert==='yazici'){const d=t-b.t,z=1+.35*ease(d/b.dur);c.save();c.translate(860,640);c.scale(z,z);c.translate(-860,-640);ofis(c,t,0,b);shape(c,'#8a5a36',rr(420,812,1000,280,6));shape(c,'#c98a52',rr(380,784,1080,36,8));c.translate(Math.sin(t*46)*2,0);yazici(c,t);c.fillStyle='#10204466';c.fillRect(-300,-200,2600,1600);const g=c.createRadialGradient(900,620,120,900,640,640);g.addColorStop(0,'#fff3c455');g.addColorStop(1,'#fff3c400');c.fillStyle=g;c.fillRect(0,0,1920,1080);c.restore();return}
-  c.save();c.translate(960,540);c.scale(k.z,k.z);c.translate(-k.x,-k.y);ofis(c,t,door,b,k.z);
+  c.save();c.translate(960,540);c.scale(k.z,k.z);c.translate(-k.x,-k.y);if(TL.mekan==='toplanti')odaSahne(c,TL,b,t,k,door);else{ofis(c,t,door,b,k.z);
   const l=Object.keys(TL.iz.keys).map(id=>[id,durum(TL,id,t,b)]).filter(e=>e[1]),ciz1=([id,q])=>karakter(c,id,q.x,ayak(q),olcek(q),q,t);
   const arka=l.filter(e=>e[1].layer!=='front'),on=l.filter(e=>e[1].layer==='front'),sm=simitDurum(TL,t);
   const zipla=o=>{const e=TL.beats.find(o=>o.masaVur&&o.t<=t&&t<o.t+1.2);return e?Math.abs(Math.sin((t-e.t-.18)*13))*22*Math.exp(-(t-e.t)*4)*(t>e.t+.18):0};
@@ -158,7 +158,7 @@ function sahne(c,TL,b,t){
   if(sm&&sm.y<900&&sm.m==='kos')smc();
   if(b.cam2){arka.filter(e=>e[0]!==b.say).forEach(ciz1);ms(960,'burak');if(sm&&!(sm.y<900&&sm.m==='kos'))smc();on.filter(e=>e[0]!==b.say).forEach(ciz1);c.fillStyle=`rgba(22,16,48,${.52*ease((t-b.t)/.2)})`;c.fillRect(-50,-50,2020,1180);const e=l.find(e=>e[0]===b.say);if(e)ciz1(e);if(e&&e[1].layer!=='front')ms(420,'selin')}
   else{arka.forEach(ciz1);ms(420,'selin');ms(960,'burak');if(sm&&!(sm.y<900&&sm.m==='kos'))smc();on.forEach(ciz1)}
-  konfeti(c,TL,t);c.restore();
+  konfeti(c,TL,t)}c.restore();
   const d=t-b.t;
   if(b.hiz){c.strokeStyle='#ffffffb0';for(let i=0;i<34;i++){const a=i/34*6.283+rnd(i+Math.floor(t*12))*.12,r=640+rnd(i*3+Math.floor(t*12))*260;c.lineWidth=5+rnd(i)*13;c.beginPath();c.moveTo(960+Math.cos(a)*r,540+Math.sin(a)*r*.7);c.lineTo(960+Math.cos(a)*1400,540+Math.sin(a)*1000);c.stroke()}}
   if(b.simsek){const f=[.1,.16,.42].some(q=>d>q&&d<q+.07);c.fillStyle=f?'#ffffffcc':`rgba(12,16,60,${.62*clamp(d/.1)*(1-ease((d-b.dur+.3)/.3))})`;c.fillRect(0,0,1920,1080)}
@@ -190,13 +190,14 @@ function ciz(c,TL,t){
   TL.iz??=iz(TL);let b=TL.beats.findLast(b=>b.t<=t+1e-6)||TL.beats[0];
   c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;
   if(b.card==='ara')ara(c,b,t);else if(b.card==='jenerik')jenerik(c,TL,b,t,false);else if(b.card==='son')jenerik(c,TL,b,t,true);
-  else if(b.insert&&b.insert!=='yazici')sohbet(c,b,t);else sahne(c,TL,b,t);
+  else if(b.insert==='davet')davet(c,b,t);else if(b.insert&&b.insert!=='yazici')sohbet(c,b,t);else sahne(c,TL,b,t);
   // sahne geçişi: çapraz perde
   for(const o of TL.beats)if(o.gecis&&Math.abs(t-o.t)<.32){const p=(t-o.t)/.32;c.fillStyle='#1557b0';c.beginPath();const x=p*2700;c.moveTo(x-250,0);c.lineTo(x+2350,0);c.lineTo(x+2050,1080);c.lineTo(x-550,1080);c.fill();c.fillStyle='#ffd21f';c.beginPath();c.moveTo(x-330,0);c.lineTo(x-250,0);c.lineTo(x-550,1080);c.lineTo(x-630,1080);c.fill()}
   if(t<.25){c.fillStyle=`rgba(0,0,0,${1-t/.25})`;c.fillRect(0,0,1920,1080)}
   if(t>TL.sure-.6){c.fillStyle=`rgba(0,0,0,${clamp((t-TL.sure+.6)/.6)})`;c.fillRect(0,0,1920,1080)}
 }
 function kapak(c,TL){ // YouTube küçük resmi
+  if(TL.no===2)return kapak2(c);
   c.setTransform(1,0,0,1,0,0);ZUM=.8;const g=c.createLinearGradient(0,0,1920,1080);g.addColorStop(0,'#12397c');g.addColorStop(1,'#d8232f');c.fillStyle=g;c.fillRect(0,0,1920,1080);
   c.save();c.translate(1330,520);c.fillStyle='#ffffff16';for(let i=0;i<14;i++){c.rotate(Math.PI/7);c.beginPath();c.moveTo(0,0);c.lineTo(1900,-160);c.lineTo(1900,160);c.fill()}c.restore();
   karakter(c,'rifat',1560,1790,2.35,BOS({poz:'kizgin',yonu:-1,lx:-.7}),1);karakter(c,'burak',1010,1840,2.3,BOS({poz:'panik',lx:.6,ek:['ter']}),1);

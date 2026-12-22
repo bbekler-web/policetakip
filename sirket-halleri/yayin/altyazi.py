@@ -1,13 +1,13 @@
-# python3 yayin/altyazi.py : cikti/01.srt zamanlarını çeviri satırlarıyla birleştirir
-import re,pathlib,json
-kok=pathlib.Path(__file__).resolve().parent
+# python3 yayin/altyazi.py [bölüm no] : cikti/NO.srt zamanlarını çeviri satırlarıyla birleştirir (1. bölüm aşağıda, diğerleri NO-ceviri.json)
+import re,pathlib,json,sys
+kok=pathlib.Path(__file__).resolve().parent; NO=sys.argv[1] if len(sys.argv)>1 else '01'
 sn=lambda s:(lambda h,m,x:int(h)*3600+int(m)*60+float(x.replace(',','.')))(*s.split(':'))
 def st(x): m=round(x*1000); return f'{m//3600000:02}:{m//60000%60:02}:{m//1000%60:02},{m%1000:03}'
-B=[b.split('\n',2) for b in re.split(r'\n\s*\n',(kok.parent/'cikti/01.srt').read_text().strip())]
+B=[b.split('\n',2) for b in re.split(r'\n\s*\n',(kok.parent/f'cikti/{NO}.srt').read_text().strip())]
 Z=[tuple(map(sn,b[1].split(' --> '))) for b in B]; TR=[b[2].strip() for b in B]
-V=json.loads((kok.parent/'cikti/01.zaman.json').read_text()); bul=lambda k:next(b['t'] for b in V['beats'] if k in json.dumps(b,ensure_ascii=False))
-c,q,o,e=bul('Hayırlı Cumalar'),bul('40 DAKİKA'),bul('Tamam.'),V['beats'][-1]['t']
-EKRAN=[(c+.6,c+2.7),(q,q+1.95),(o+.8,o+2.3),(e+1.7,V['sure']-.8)] # yalnızca ekranda yazan metinler
+V=json.loads((kok.parent/f'cikti/{NO}.zaman.json').read_text()); bul=lambda k:next(b['t'] for b in V['beats'] if k in json.dumps(b,ensure_ascii=False))
+if NO=='01': c,q,o,e=bul('Hayırlı Cumalar'),bul('40 DAKİKA'),bul('Tamam.'),V['beats'][-1]['t']
+if NO=='01': EKRAN=[(c+.6,c+2.7),(q,q+1.95),(o+.8,o+2.3),(e+1.7,V['sure']-.8)] # yalnızca ekranda yazan metinler
 D={'en':("""Burak wrote something about the boss... and sent it to the company group chat.
 And today was the day he'd announce the raises.
 Relax! I've got this. I deleted it.
@@ -129,6 +129,9 @@ Tranquilos. Lo borré.
 Para mí.
 La helva sigue caliente.""",["[Nermin: \"Feliz y bendecido viernes\"]","[40 MINUTOS DESPUÉS – El señor Rıfat sigue escribiendo]","[Señor Rıfat: \"Vale.\"]","[¿Cuál fue la última promesa que olvidó tu jefe? ¡Cuéntalo en los comentarios!]"]),
 'tr':('\n'.join(TR),[])}
+if NO!='01':
+    C=json.loads((kok/f'{NO}-ceviri.json').read_text()); EKRAN=[(bul(k)+a,bul(k)+a+s) for k,a,s in C['ekran']]
+    D={d:('\n'.join(C[d]['s']),C[d]['ek']) for d in ('en','de','es')}|{'tr':D['tr']}
 for d,(m,ek) in D.items():
     s=m.split('\n'); assert len(s)==len(Z),(d,len(s))
     L=sorted([(a,z,x) for (a,z),x in zip(Z,s)]+[(a,z,x) for (a,z),x in zip(EKRAN,ek)]); o=[]
@@ -138,4 +141,4 @@ for d,(m,ek) in D.items():
             j=min((k for k,c in enumerate(x) if c==' '),key=lambda k:abs(k-len(x)/2)); x=x[:j]+'\n'+x[j+1:]
         if len(x)/(z-a)>23: print(d,'hızlı',round(len(x)/(z-a)),x.replace('\n',' '))
         o.append(f'{i+1}\n{st(a)} --> {st(z)}\n{x}\n')
-    (kok/f'01-{d}.srt').write_text('\n'.join(o)); print(d,len(L))
+    (kok/f'{NO}-{d}.srt').write_text('\n'.join(o)); print(d,len(L))
