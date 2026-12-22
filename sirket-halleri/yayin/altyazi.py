@@ -1,12 +1,14 @@
 # python3 yayin/altyazi.py : cikti/01.srt zamanlarını çeviri satırlarıyla birleştirir
-import re,pathlib
+import re,pathlib,json
 kok=pathlib.Path(__file__).resolve().parent
 sn=lambda s:(lambda h,m,x:int(h)*3600+int(m)*60+float(x.replace(',','.')))(*s.split(':'))
 def st(x): m=round(x*1000); return f'{m//3600000:02}:{m//60000%60:02}:{m//1000%60:02},{m%1000:03}'
 B=[b.split('\n',2) for b in re.split(r'\n\s*\n',(kok.parent/'cikti/01.srt').read_text().strip())]
 Z=[tuple(map(sn,b[1].split(' --> '))) for b in B]; TR=[b[2].strip() for b in B]
-EKRAN=[(39.8,41.9),(47.0,48.95),(66.0,67.5),(173.0,180.5)] # yalnızca ekranda yazan metinler
-D={'en':("""Burak texted the company group chat that the boss has the memory of a goldfish.
+V=json.loads((kok.parent/'cikti/01.zaman.json').read_text()); bul=lambda k:next(b['t'] for b in V['beats'] if k in json.dumps(b,ensure_ascii=False))
+c,q,o,e=bul('Hayırlı Cumalar'),bul('40 DAKİKA'),bul('Tamam.'),V['beats'][-1]['t']
+EKRAN=[(c+.6,c+2.7),(q,q+1.95),(o+.8,o+2.3),(e+1.7,V['sure']-.8)] # yalnızca ekranda yazan metinler
+D={'en':("""Burak wrote something about the boss... and sent it to the company group chat.
 And today was the day he'd announce the raises.
 Relax! I've got this. I deleted it.
 "Delete for everyone" or "Delete for me"?
@@ -46,7 +48,7 @@ Stay calm. I deleted it.
 For everyone, or for you?
 For me.
 The halva is still warm.""",["[Nermin: \"Have a blessed Friday\"]","[40 MINUTES LATER – Mr. Rıfat is still typing]","[Mr. Rıfat: \"OK.\"]","[What was the last promise your boss forgot? Tell us in the comments!]"]),
-'de':("""Burak schrieb in die Firmengruppe, der Chef sei vergesslich wie ein Goldfisch.
+'de':("""Burak hat was über den Chef geschrieben ... in die Firmengruppe.
 Und ausgerechnet heute sollten die Gehaltserhöhungen verkündet werden.
 Ganz ruhig! Ich hab das im Griff. Ist gelöscht.
 „Für alle löschen“ oder „Für mich löschen“?
@@ -86,7 +88,7 @@ Ganz ruhig. Ich hab's gelöscht.
 Für alle oder nur für Sie?
 Für mich.
 Das Helva ist noch warm.""",["[Nermin: „Einen gesegneten Freitag“]","[40 MINUTEN SPÄTER – Rıfat Bey tippt immer noch]","[Rıfat Bey: „Okay.“]","[Welches Versprechen hat euer Chef zuletzt vergessen? Schreibt es in die Kommentare!]"]),
-'es':("""Burak escribió en el grupo de la empresa que el jefe tiene memoria de pez.
+'es':("""Burak escribió algo sobre el jefe... en el grupo de la empresa.
 Y justo hoy iba a anunciar los aumentos.
 ¡Tranquilos! Yo me encargo. Lo borré.
 ¿"Eliminar para todos" o "Eliminar para mí"?
@@ -131,7 +133,7 @@ for d,(m,ek) in D.items():
     s=m.split('\n'); assert len(s)==len(Z),(d,len(s))
     L=sorted([(a,z,x) for (a,z),x in zip(Z,s)]+[(a,z,x) for (a,z),x in zip(EKRAN,ek)]); o=[]
     for i,(a,z,x) in enumerate(L):
-        son=L[i+1][0]-.05 if i+1<len(L) else 181; z=min(max(z,a+max(1.0,len(x)/17)),son); assert z>a
+        son=L[i+1][0]-.05 if i+1<len(L) else V['sure']; z=min(max(z,a+max(1.0,len(x)/17)),son); assert z>a
         if len(x)>42: # iki dengeli satır
             j=min((k for k,c in enumerate(x) if c==' '),key=lambda k:abs(k-len(x)/2)); x=x[:j]+'\n'+x[j+1:]
         if len(x)/(z-a)>23: print(d,'hızlı',round(len(x)/(z-a)),x.replace('\n',' '))

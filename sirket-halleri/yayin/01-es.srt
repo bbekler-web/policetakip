@@ -1,186 +1,186 @@
 1
-00:00:08,279 --> 00:00:11,789
-Burak escribió en el grupo de la empresa
-que el jefe tiene memoria de pez.
+00:00:08,279 --> 00:00:11,509
+Burak escribió algo sobre el
+jefe... en el grupo de la empresa.
 
 2
-00:00:11,839 --> 00:00:14,192
+00:00:11,559 --> 00:00:13,912
 Y justo hoy iba a anunciar los aumentos.
 
 3
-00:00:21,680 --> 00:00:24,656
+00:00:21,400 --> 00:00:24,376
 ¡Tranquilos! Yo me encargo. Lo borré.
 
 4
-00:00:25,120 --> 00:00:27,708
+00:00:24,840 --> 00:00:27,428
 ¿"Eliminar para todos"
 o "Eliminar para mí"?
 
 5
-00:00:31,400 --> 00:00:32,400
+00:00:31,120 --> 00:00:32,120
 Para mí.
 
 6
-00:00:32,679 --> 00:00:35,923
+00:00:32,399 --> 00:00:35,643
 Felicidades. Ahora eres el
 único que no puede verlo.
 
 7
-00:00:36,439 --> 00:00:39,263
+00:00:36,159 --> 00:00:38,983
 ¡Pues hay que taparlo!
 ¡Que todos escriban algo!
 
 8
-00:00:39,800 --> 00:00:41,976
+00:00:39,560 --> 00:00:41,736
 [Nermin: "Feliz y bendecido viernes"]
 
 9
-00:00:42,079 --> 00:00:43,611
+00:00:41,799 --> 00:00:43,331
 Nermin, hoy es martes.
 
 10
-00:00:44,079 --> 00:00:46,950
+00:00:43,799 --> 00:00:46,670
 Es que Burak quizá no
 llegue al viernes, querida.
 
 11
-00:00:47,000 --> 00:00:50,235
+00:00:46,720 --> 00:00:49,955
 [40 MINUTOS DESPUÉS – El señor
 Rıfat sigue escribiendo]
 
 12
-00:00:50,719 --> 00:00:52,601
+00:00:50,439 --> 00:00:52,321
 ¡Cuarenta minutos! ¿Qué escribe?
 
 13
-00:00:52,759 --> 00:00:55,583
+00:00:52,479 --> 00:00:55,303
 Escribe con un dedo.
 Todavía va por "Estimados".
 
 14
-00:00:59,759 --> 00:01:01,347
+00:00:59,479 --> 00:01:01,067
 Hice helva para el funeral.
 
 15
-00:01:01,640 --> 00:01:02,989
+00:01:01,359 --> 00:01:02,709
 ¡Pero si no estoy muerto!
 
 16
-00:01:03,039 --> 00:01:04,686
+00:01:02,759 --> 00:01:04,406
 La comemos cuando se enfríe.
 
 17
-00:01:06,000 --> 00:01:07,500
+00:01:05,680 --> 00:01:07,180
 [Señor Rıfat: "Vale."]
 
 18
-00:01:07,680 --> 00:01:09,698
+00:01:07,400 --> 00:01:09,418
 ¡Uf! ¡Dijo que vale!
 
 19
-00:01:10,200 --> 00:01:11,559
+00:01:09,920 --> 00:01:11,279
 Le puso punto final.
 
 20
-00:01:13,640 --> 00:01:15,758
+00:01:13,360 --> 00:01:15,478
 A Kemal también le puso punto final.
 
 21
-00:01:26,200 --> 00:01:28,070
+00:01:25,920 --> 00:01:27,790
 ¡Señor Rıfat, fui yo! ¡Yo lo escribí!
 
 22
-00:01:28,120 --> 00:01:29,430
+00:01:27,840 --> 00:01:29,150
 ¡También rompí la impresora!
 
 23
-00:01:29,480 --> 00:01:31,830
+00:01:29,200 --> 00:01:31,550
 ¡Y no estaba enfermo, estaba en la playa!
 
 24
-00:01:31,880 --> 00:01:33,668
+00:01:31,600 --> 00:01:33,388
 ¡Burak, hablamos del mensaje!
 
 25
-00:01:34,000 --> 00:01:36,353
+00:01:33,720 --> 00:01:36,073
 Ya lo sé, pero si caemos, ¡caemos todos!
 
 26
-00:01:36,520 --> 00:01:40,402
+00:01:36,240 --> 00:01:40,122
 ¡Selin también lo sabía! ¡Y Nermin
 puso "gruñón" en su expediente!
 
 27
-00:01:41,440 --> 00:01:42,909
+00:01:41,160 --> 00:01:42,629
 Para ti no hay galletas.
 
 28
-00:01:45,520 --> 00:01:47,018
+00:01:45,240 --> 00:01:46,738
 ¿Qué mensaje, hijo?
 
 29
-00:01:47,520 --> 00:01:49,991
+00:01:47,240 --> 00:01:49,711
 Llevo cuarenta minutos buscando mis gafas.
 
 30
-00:01:53,840 --> 00:01:55,605
+00:01:53,560 --> 00:01:55,325
 Las tiene en la cabeza, señor.
 
 31
-00:01:58,600 --> 00:02:02,458
+00:01:58,320 --> 00:02:02,178
 "El jefe volvió a olvidar lo del
 aumento. Tiene memoria de pez."
 
 32
-00:02:03,080 --> 00:02:04,080
+00:02:02,800 --> 00:02:03,800
 ¡BURAK!
 
 33
-00:02:05,600 --> 00:02:07,647
+00:02:05,320 --> 00:02:07,367
 ¿Diga? No, número equivocado.
 
 34
-00:02:08,680 --> 00:02:10,151
+00:02:08,400 --> 00:02:09,871
 ¿Por qué estaba gritando?
 
 35
-00:02:12,080 --> 00:02:14,190
+00:02:11,800 --> 00:02:13,910
 Estaba anunciando mi aumento, señor.
 
 36
-00:02:14,240 --> 00:02:16,570
+00:02:13,960 --> 00:02:16,290
 ¡Cierto! ¡Concedido!
 
 37
-00:02:19,479 --> 00:02:21,303
+00:02:19,199 --> 00:02:21,023
 Entonces el mensaje era verdad.
 
 38
-00:02:22,959 --> 00:02:29,154
+00:02:22,679 --> 00:02:28,874
 "Nermin, calcule el aumento de Burak sobre
 su sueldo antiguo. No notará la diferencia."
 
 39
-00:02:32,079 --> 00:02:33,903
+00:02:31,799 --> 00:02:33,623
 Mi sueldo antiguo... ¿cuál era?
 
 40
-00:02:35,839 --> 00:02:37,583
+00:02:35,559 --> 00:02:37,303
 Tranquilos. Lo borré.
 
 41
-00:02:37,999 --> 00:02:39,764
+00:02:37,719 --> 00:02:39,484
 ¿Para todos o solo para usted?
 
 42
-00:02:41,959 --> 00:02:42,959
+00:02:41,679 --> 00:02:42,679
 Para mí.
 
 43
-00:02:48,599 --> 00:02:50,104
+00:02:48,319 --> 00:02:49,824
 La helva sigue caliente.
 
 44
-00:02:53,000 --> 00:03:00,500
+00:02:52,740 --> 00:03:00,240
 [¿Cuál fue la última promesa que olvidó
 tu jefe? ¡Cuéntalo en los comentarios!]

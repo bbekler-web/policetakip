@@ -99,7 +99,7 @@ Hikâye ve karakterler kurgudur. Seslendirmeler yapay zekâ ile üretilmiştir.
 **Sabitlenecek yorum**
 
 ```
-Sizin patron en son hangi sözü unuttu? 🐟 En iyi cevap Hayri Abi'den helva kazanır (sıcak).
+Sizin patron en son hangi sözü unuttu? 😄 En iyi cevap Hayri Abi'den helva kazanır (sıcak).
 ```
 
 **Shorts başlığı**

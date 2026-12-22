@@ -8,7 +8,7 @@
   {"bekle":1.2,"cam":"burak@2.1","efekt":[["boing",0.05],["dusus",0.35]],"set":{"burak":{"poz":"sok","ek":["ter"],"look":"cam","yon":1}},"simit":[[0,1000,560,"dus",0.72],[0.6,1080,1010,"sek",0.8],[1.0,1190,1010,"yuv",0.9]]},
   {"bekle":3.0,"cam":{"x":1500,"y":760,"z":1.45},"door":1,"doorAt":0.9,"doorD":0.4,"efekt":[["pat",0],["gicirti2",0.9],["boing",0.75],["kosma",1.5]],"set":{"nermin":{"look":"down"}},
    "simit":[[0,1190,1010,"yuv",0.9],[0.7,1500,1005,"dur",0.9,-1],[1.5,1500,1005,"kos",0.9,1],[2.4,1690,850,"kos",0.62,1],[2.7,1760,825,"yok",0.5]]},
-  {"say":"selin","cam2":true,"isim":"selin","text":"Burak, şirket grubuna patrona balık hafızalı yazdı.","ara":0.25,"door":0,"doorD":0.35,"efekt":[["kapan",0.3]],"set":{"selin":{"poz":"notr","look":null}}},
+  {"say":"selin","cam2":true,"isim":"selin","text":"Burak, patron hakkında yazdığı şeyi şirket grubuna attı.","ara":0.25,"door":0,"doorD":0.35,"efekt":[["kapan",0.3]],"set":{"selin":{"poz":"notr","look":null}}},
   {"say":"selin","cam2":true,"cam":"selin@2.2","text":"Üstelik bugün zam açıklanacaktı.","ara":0.6,"set":{"selin":{"poz":"ciddi","yon":1,"look":"cam"}}},
   {"bekle":2.4,"insert":"sohbet","yazan":"Rıfat Bey","serit":"RIFAT BEY YAZIYOR","titret":true,"efekt":[["vuus",0],["dramatik",0.3],["klavye",0.8],["klavye",1.6]],"mesajlar":[{"k":"Nermin Hanım","s":["Günaydın mesai arkadaşlarım"]},{"k":"Burak","s":["Patron zam sözünü yine","unuttu şimdi buraya"],"gizli":true}]},
   {"card":"jenerik","bekle":4.8,"muzik":"jenerik"},
