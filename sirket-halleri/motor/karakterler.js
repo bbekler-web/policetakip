@@ -10,7 +10,7 @@ const POZ={
   selin:{notr:['selin_on_govde','selin_on_bas',0,0],ciddi:['selin_on_govde','selin_ciddi_bas',1,0],kahkaha:['selin_on_govde','selin_kahkaha_bas',1,0],parmak:['selin_parmak',null,1,1]},
   rifat:{notr:['rifat_on_govde','rifat_on_bas',0,0],gozluksuz:['rifat_on_govde','rifat_gozluksuz_bas',0,0],sok:['rifat_on_govde','rifat_sok_bas',1,0],gozluk:['rifat_gozluk',null,1,1],kizgin:['rifat_kizgin',null,1,1],yan:['rifat_yan',null,1,2]},
   nermin:{notr:['nermin_on_govde','nermin_on_bas',0,0],gulen:['nermin_on_govde','nermin_gulen_bas',1,0],parmak:['nermin_parmak_govde','nermin_parmak_bas',1,1],sok:['nermin_sok',null,1,1],yan:['nermin_yan',null,1,2]},
-  hayri:{notr:['hayri_on_govde','hayri_on_bas',0,0],memnun:['hayri_on_govde','hayri_memnun_bas',1,0],kahkaha:['hayri_on_govde','hayri_kahkaha_bas',1,0],basparmak:['hayri_basparmak',null,1,1]} };
+  hayri:{notr:['hayri_on_govde','hayri_on_bas',0,0],memnun:['hayri_on_govde','hayri_memnun_bas',1,0],kahkaha:['hayri_on_govde','hayri_kahkaha_bas',1,0],basparmak:['hayri_basparmak_govde','hayri_basparmak_bas',1,0]} };
 const OLCEK=.36, RES={};
 const lerp=(a,b,p)=>a+(b-a)*p, clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), ease=p=>{p=clamp(p);return p*p*(3-2*p)};
 const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
@@ -28,11 +28,16 @@ let ZUM=1;
 function res(c,n,s=1){const r=RES[n];c.drawImage(ZUM*s<.62?r.y:r.b,r.ox,r.oy,r.w,r.h)}
 function yuz(c,n,q,t){
   const r=RES[n];if(!r.agiz){res(c,n,r.s);return}
-  const kon=q.konus||q.agizAc,[mx,my,rx,ry]=r.agiz,k=1/r.s;res(c,kon&&RES[n+'_m']?n+'_m':n,r.s);
+  const isir=q.ek?.includes('simit')&&n.includes('bezgin'),kon=!isir&&(q.konus||q.agizAc),[mx,my,rx,ry]=r.agiz,k=1/r.s;res(c,(kon||isir)&&RES[n+'_m']?n+'_m':n,r.s);
   const f=q.yon,kp=(t*.29+q.faz)%1,bl=kp<.03?1:0;
   for(const [x,y,ex,ey,px,py,pr] of r.goz){
     if(bl&&!q.gozAcik){c.save();c.beginPath();c.ellipse(x,y,ex-1,ey-1,0,0,7);c.fillStyle=`rgb(${r.ten})`;c.fill();c.beginPath();c.moveTo(x-ex+2,y+3);c.quadraticCurveTo(x,y+ey*.45,x+ex-2,y+3);c.strokeStyle=INK;c.lineWidth=7*k;c.lineCap='round';c.stroke();c.restore()}
     else if(pr){c.save();c.beginPath();c.ellipse(x,y,ex-2,ey-2,0,0,7);c.clip();const T=q.titre?Math.sin(t*60)*1.5:0,X=lerp(x,px,.5)+q.lx*f*ex*.42+T,Y=lerp(y,py,.6)+q.ly*ey*.45;c.fillStyle=INK;c.beginPath();c.ellipse(X,Y,pr*(q.kucuk||1),pr*1.12*(q.kucuk||1),0,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(X+pr*.3,Y-pr*.35,pr*.26,0,7);c.fill();c.restore()}}
+  if(isir){const L=c=>{c.moveTo(mx-50,my-2);c.quadraticCurveTo(mx-4,my-24,mx+46,my-8)};
+    shape(c,'#4b0d12',c=>{L(c);c.bezierCurveTo(mx+46,my+44,mx-40,my+52,mx-50,my-2)},7*k);simit(c,mx+2,my+46,.25,1.32);
+    c.save();c.beginPath();L(c);c.lineTo(mx+60,my-90);c.lineTo(mx-60,my-90);c.closePath();c.clip();res(c,n+'_m',r.s);c.restore(); // üst dudak simidin önünde
+    for(const X of[-19,1])shape(c,'#fff',rr(mx+X,my-15,19,19,[0,0,6,6]),4*k);
+    shape(c,null,L,8*k);shape(c,null,curve(mx-58,my-12,mx-62,my+2,mx-52,my+10),5*k);shape(c,null,curve(mx+52,my-18,mx+58,my-4,mx+50,my+4),5*k)}
   if(kon){const o=q.open,w=rx*lerp(.5,.92,q.genis)*(1-.12*o),h=Math.max(ry,rx*.62)*o*1.05,l=7*k,yy=my-Math.min(h*.45,ry*.8);c.lineJoin=c.lineCap='round';c.strokeStyle=INK;c.lineWidth=l;
     if(h<6*k){c.beginPath();c.moveTo(mx-w,my-2);c.quadraticCurveTo(mx,my+5*k,mx+w,my-3);c.stroke()}
     else{const p=new Path2D(`M${mx-w} ${yy} Q${mx} ${yy-h*.16} ${mx+w} ${yy} C${mx+w*1.02} ${yy+h*.75} ${mx+w*.5} ${yy+h*1.15} ${mx} ${yy+h*1.15} C${mx-w*.5} ${yy+h*1.15} ${mx-w*1.02} ${yy+h*.75} ${mx-w} ${yy} Z`);c.fillStyle='#4b0d12';c.fill(p);c.save();c.clip(p);c.fillStyle='#d5473d';c.beginPath();c.ellipse(mx-w*.1,yy+h*1.12,w*.62,h*.42,0,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.ellipse(mx,yy-h*.06,w*.8,h*.24,0,0,7);c.fill();c.restore();c.stroke(p)}}
@@ -51,11 +56,9 @@ function karakter(c,id,x,y,sc,q,t){
   const nef=Math.sin(t*2.3+q.faz*9)*4;
   if(bac===2){const K=RES[g+'_bacak'],R=RES[g];for(const [w,k] of [[-1,.75],[1,1]]){c.save();c.translate(0,K.kalca-B.taban);c.rotate(Math.sin(t*11)*w*(id==='rifat'?.2:.12)*(q.walk?1:0));c.translate(-R.piv[0],-K.kalca);res(c,g+'_bacak');if(k<1){c.globalCompositeOperation='source-over'}c.restore()}c.save();c.translate(-R.piv[0],-B.taban+nef*.3);res(c,g);c.restore();c.restore();return}
   if(bac===1){ // tek parça üst gövdenin altına bacakları oturt
-    if(id==='rifat')parca(c,'rifat_alt',0,NY+nef,()=>res(c,'rifat_alt'));
-    else{const [yuk,sx]={nermin:[92,0],burak:[48,0],selin:[10,78],hayri:[34,0]}[id],top=B.oy-B.taban;c.save();c.translate(sx,0);c.scale(1,(yuk-top)/-top);parca(c,id+'_bacak',0,NY,()=>res(c,id+'_bacak'));c.restore()}}
+    const [by,ly,sx]=RES[g].bel,r=RES[g],hy=NY+(by-r.piv[1])*r.s+nef;c.save();c.translate(sx,0);c.scale(1,hy/(ly-B.taban));parca(c,id+'_bacak',0,NY,()=>res(c,id+'_bacak'));c.restore()}
   if(!b){c.save();c.translate(0,NY+nef);c.rotate((q.konus?Math.sin(t*4.2)*.018:0)-q.open*.012);parca(c,g,0,0,()=>yuz(c,g,q,t));c.restore()}
-  else{parca(c,g,0,NY+nef*.6,()=>res(c,g,RES[g].s));c.save();c.translate(0,NY+12+nef-q.open*13);c.rotate((q.kafa||0)+Math.sin(t*1.2+q.faz*7)*.014+(q.konus?Math.sin(t*3.9)*.04:0));parca(c,b,0,0,()=>yuz(c,b,q,t));
-    if(q.ek?.includes('simit')){c.translate(q.yon*12,-92);simit(c,60,40,.2,2.1)}c.restore()}
+  else{parca(c,g,0,NY+nef*.6,()=>res(c,g,RES[g].s));c.save();c.translate(0,NY+12+nef-q.open*13);c.rotate((q.kafa||0)+Math.sin(t*1.2+q.faz*7)*.014+(q.konus?Math.sin(t*3.9)*.04:0));parca(c,b,0,0,()=>yuz(c,b,q,t));c.restore()}
   if(q.yon<0)c.scale(-1,1);
   if(q.ek?.includes('helva'))helva(c,150,-820,t);
   if(q.ek?.includes('kurabiye'))kurabiye(c,(q.tabak??0)*-150,-985);
