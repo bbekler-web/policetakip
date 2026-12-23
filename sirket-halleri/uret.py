@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Bölüm üretir: python3 uret.py bolumler/01.json [--sadece-ses]"""
-import base64, hashlib, json, os, pathlib, subprocess, sys, urllib.request, wave
+import base64, hashlib, json, os, pathlib, re, subprocess, sys, urllib.request, wave
 import numpy as np
 from concurrent.futures import ThreadPoolExecutor
 K = pathlib.Path(__file__).parent; SR = 48000; FPS = 25
@@ -27,6 +27,18 @@ def seslendir(kim, metin, tiz=1.):
     ses = a[np.abs(a) > .02]
     if tiz != 1: a = np.interp(np.arange(0, len(a) - 1, tiz), np.arange(len(a)), a)  # panikte incelen ses
     return np.clip(a * 0.13 / np.sqrt(np.mean(ses ** 2)), -.95, .95)
+
+def esle(a, metin, es):
+    """Noktalama yerlerindeki doğal boşlukları es saniye uzatır (komedi duraklaması)."""
+    n = len(re.findall(r'[.,!?…]+(?=\s)', metin)); h = 480
+    q = np.array([np.sqrt(np.mean(a[i:i + h] ** 2)) for i in range(0, len(a) - h, h)]) < .012; g = []; i = 0
+    while i < len(q):
+        j = i
+        while j < len(q) and q[j]: j += 1
+        if j - i >= 7 and i > 0 and j < len(q): g.append((j - i, (i + j) // 2 * h))
+        i = j + 1
+    for _, p in sorted(sorted(g, reverse=True)[:n], key=lambda x: -x[1]): a = np.concatenate([a[:p], np.zeros(int(es * SR)), a[p:]])
+    return a
 
 # --- sentezlenmiş efektler ve müzik (telifsiz, hepsi burada üretilir) ---
 R = np.random.default_rng(7)
@@ -148,6 +160,7 @@ def main():
         sahne = b.setdefault('scene', sahne); b['t'] = round(t, 4); b['pre'] = .12
         if b.get('say'):
             a = seslendir(b['say'], b['text'], b.get('tiz', 1))
+            if b.get('es'): a = esle(a, b['text'], b['es'])
             for k in b.get('koro', []):
                 x = seslendir(k, b['text']); m = max(len(a), len(x)); a = np.pad(a, (0, m - len(a))) * .85 + np.pad(x, (0, m - len(x))) * .7
             sesler.append((t + b['pre'], a * b.get('kisik', 1))); h = SR // FPS
@@ -162,13 +175,17 @@ def main():
     B.update(sure=round(t, 3), fps=FPS)
     (cik / f'{no}.zaman.json').write_text(json.dumps(B, ensure_ascii=False))
     (cik / f'{no}.srt').write_text('\n'.join(f'{i}\n{srt_t(a)} --> {srt_t(z)}\n{s}\n' for i, (a, z, s) in enumerate(srt, 1)))
-    mix = np.zeros(int((t + .1) * SR))
+    mix = np.zeros(int((t + .1) * SR)); fx = np.zeros(len(mix)); kon = np.zeros(len(mix) // 480 + 2)
+    for a, x in sesler: kon[int((a - .06) * 100):int((a + len(x) / SR + .1) * 100)] = 1
+    kon = np.convolve(np.pad(kon, 8, 'edge'), np.ones(9) / 9, 'same')[8:-8]; kon = np.interp(np.arange(len(mix)) / 480, np.arange(len(kon)), kon)  # konuşma varken 1
     for i, (a, tur) in enumerate(muz):
         if tur != 'yok': ekle(mix, muzik(tur, (muz[i + 1][0] if i + 1 < len(muz) else t) - a), a)
     for b in B['beats']:
-        for ad, at in b.get('efekt', []): ekle(mix, efekt(ad), b['t'] + at)
-        if b.get('gecis'): ekle(mix, efekt('vuus'), max(0, b['t'] - .2), .7)
+        for ad, at in b.get('efekt', []): ekle(fx, efekt(ad), b['t'] + at, .85)
+        if b.get('gecis'): ekle(fx, efekt('vuus'), max(0, b['t'] - .2), .45)
+    fx = np.where(kon > .01, np.clip(fx, -.9, .9) * (1 - .78 * kon), fx); mix = mix * (1 - .3 * kon) + fx  # efekt ve müzik konuşmanın altında kalır
     for a, x in sesler: ekle(mix, x, a)
+    n = int(1.4 * SR); son = int(t * SR); mix[son:] = 0; mix[son - n:son] *= np.linspace(1, 0, n) ** 1.5  # sonda ani kesilme olmasın
     mix = np.tanh(mix * 1.1) * .9
     with wave.open(str(cik / f'{no}.wav'), 'wb') as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())

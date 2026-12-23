@@ -110,7 +110,8 @@
     "nermin": {
      "poz": "notr"
     }
-   }
+   },
+   "es": 0.35
   },
   {
    "bekle": 0.6,
@@ -147,7 +148,8 @@
     "burak": {
      "look": null
     }
-   }
+   },
+   "es": 0.25
   },
   {
    "say": "selin",

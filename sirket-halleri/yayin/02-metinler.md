@@ -23,11 +23,11 @@ Beş dakikalık bir toplantı. Konusu belli değil, isteyen belli değil, kurabi
 BÖLÜMLER
 0:00 İmdat!
 0:18 9 saat önce
-0:44 Tanışma turu
-1:02 4 saat sonra
-1:35 Toplantı bitti mi?
-1:56 5 saat sonra
-2:09 Çay geldi
+0:45 Tanışma turu
+1:04 4 saat sonra
+1:38 Toplantı bitti mi?
+2:00 5 saat sonra
+2:13 Çay geldi
 
 KADRO
 Rıfat Bey (Patron) • Burak (Satış) • Selin (Muhasebe) • Nermin Hanım (İnsan Kaynakları) • Hayri Abi (Çaycı)
@@ -61,8 +61,8 @@ En uzun "beş dakikalık" toplantınız kaç saat sürdü? ⏰ Rekoru kırana ya
 
 ## Bitiş ekranı ve kart
 
-Bitiş ekranı 2:41'de başlar. Öğeleri **2:43 ile videonun sonu** arasına, 1. bölümle aynı yerlere koyun.
+Bitiş ekranı 2:47'de başlar ve 6 saniye sürer. Öğeleri **2:48 ile videonun sonu** arasına, 1. bölümle aynı yerlere koyun.
 
 | Zaman | Tür | Tanıtım metni | Özel mesaj |
 |---|---|---|---|
-| 1:57 | Video: 1. bölüm | `Yanlış gruba atılan mesaj` | `Her şey burada başladı` |
+| 2:01 | Video: 1. bölüm | `Yanlış gruba atılan mesaj` | `Her şey burada başladı` |

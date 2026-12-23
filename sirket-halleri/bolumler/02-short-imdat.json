@@ -65,6 +65,7 @@
      "snap": true
     }
    },
+   "es": 0.25,
    "oda": {
     "saat": 23,
     "karanlik": 0.62,
@@ -148,7 +149,8 @@
      "poz": "ciddi",
      "look": "burak"
     }
-   }
+   },
+   "es": 0.3
   },
   {
    "card": "son",
