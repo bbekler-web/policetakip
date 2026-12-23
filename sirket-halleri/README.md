@@ -26,4 +26,6 @@ Shorts: bölüm dosyasında `"dikey": true` olunca video 1080x1920 çizilir, ekr
 
 2. bölümün toplantı odası `motor/oda.js` dosyasında (`"mekan": "toplanti"`).
 
+Jenerik 2 saniyedir: `{"card": "jenerik", "bekle": 2.0}`. 3 saniyeden kısa olunca animasyon hızlanır.
+
 Yeni bölüm için `01.json` dosyasını örnek alın. Kapak yazısı şu an 1. bölüme özeldir (`kapak`).

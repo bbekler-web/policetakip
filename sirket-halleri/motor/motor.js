@@ -117,7 +117,7 @@ function sohbet(c,b,t){
 function logo(c,x,y,s,r=-.025){c.save();c.translate(x,y);c.scale(s,s);c.rotate(r);shape(c,'#0d2f6b',rr(-560,-92,1120,190,16),0);shape(c,'#1557b0',rr(-566,-102,1132,186,16),7);yaz(c,'ŞİRKET HALLERİ A.Ş.',0,-6,96,'#fff',{st:16,stc:'#0a2350'});c.rotate(-.012);shape(c,'#ffd21f',rr(-400,76,860,72,8),6);yaz(c,'İş hayatının komik gerçekleri!',30,113,44,INK,{w:800});c.restore()}
 const BOS=(o={})=>({lx:0,ly:0,open:0,konus:0,genis:.6,walk:0,pt:9,yonu:1,...o});
 function jenerik(c,TL,b,t,son){
-  ZUM=.4;const d=t-b.t;const X=[270,615,960,1305,1650],id=['burak','selin','rifat','nermin','hayri'],bg=['#bcd9fb','#dcc8f5','#bcdcf8','#fbc9dc','#cfe6bf'],pz=['mutlu','parmak','notr','gulen','kahkaha'];
+  ZUM=.4;const d=(t-b.t)*(!son&&b.dur<3?2.5:1);const X=[270,615,960,1305,1650],id=['burak','selin','rifat','nermin','hayri'],bg=['#bcd9fb','#dcc8f5','#bcdcf8','#fbc9dc','#cfe6bf'],pz=['mutlu','parmak','notr','gulen','kahkaha'];
   if(!son){c.fillStyle='#f6f1ea';c.fillRect(0,0,1920,1080);
     id.forEach((k,i)=>{const p=1-Math.pow(1-clamp((d-.1-i*.1)/.3),3);c.save();c.translate(X[i],(i%2?-1:1)*1100*(1-p));shape(c,bg[i],rr(-164,20,328,1100,26),0);c.restore();const s=clamp((d-.55-i*.14)/.35),y=1-Math.pow(1-s,3);if(s>0){c.save();c.beginPath();c.rect(X[i]-200,0,400,1080);karakter(c,k,X[i],1205+(1-y)*800-Math.sin(s*3.14)*40,1.14,BOS({poz:pz[i],pt:d-.55-i*.14}),t);c.restore();
         const n=clamp((d-.9-i*.14)/.2);c.save();c.translate(X[i],1010);c.scale(n,n);c.rotate(i%2?.03:-.03);shape(c,KADRO[k].renk,rr(-150,-36,300,72,14),6);yaz(c,KADRO[k].ad.toLocaleUpperCase('tr'),0,2,36,'#fff');c.restore()}});
