@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""Bölümlerden hızlı Shorts kurgusu çıkarır: python3 uretim/shorts.py  ->  bolumler/NN-short-ad.json
+Kural: ilk söz ilk yarım saniyede, tek espri, 15-25 sn, son ekran 1,6 sn."""
+import json, pathlib, copy
+K = pathlib.Path(__file__).resolve().parent.parent / 'bolumler'
+def kur(no, ad, baslik, soru, cagri, kadro, secim):
+    D = json.loads((K / f'{no}.json').read_text()); B = D['beats']; out = []; son = -1
+    for anahtar, ek in secim:
+        i = next(i for i, b in enumerate(B) if i > son and (b.get('text') == anahtar if isinstance(anahtar, str) else i == son + anahtar))
+        b = copy.deepcopy(B[i])
+        if not out:  # sahnenin o ana kadarki durumunu ilk ana topla
+            st = {}; oda = {}
+            for x in B[:i + 1]:
+                for k, v in x.get('set', {}).items(): st[k] = {**{a: c for a, c in st.get(k, {}).items() if a not in ('snap', 'at', 'v', 'kay', 'yon', 'hiz')}, **v}
+                oda.update(x.get('oda', {}))
+            oda.update(ek.get('odaEk', {})); b['set'] = {k: {**v, 'snap': True} for k, v in st.items() if v.get('on')}; b['oda'] = oda
+            b['set'] = {k: {a: c for a, c in v.items() if a != 'at'} for k, v in b['set'].items()}
+        b.pop('gecis', None); b.pop('isim', None); b.pop('scene', None)
+        for k, v in ek.items():
+            if k == 'set':
+                for q, w in v.items(): b.setdefault('set', {}).setdefault(q, {}).update(w)
+            elif k == 'odaEk': pass
+            elif v is None: b.pop(k, None)
+            else: b[k] = v
+        ara = b.pop('araya', None); out.append(b); son = i
+        if ara: out.append(ara)
+    out[0].setdefault('muzik', 'fon')
+    out.append({'card': 'son', 'bekle': 1.6, 'muzik': 'yok', 'efekt': [['supriz', 0], ['vuus', 0]]})
+    J = {'no': int(no), 'dikey': True, 'hizli': True, 'baslik': baslik, 'soru': soru, 'cagri': cagri, 'sonKadro': kadro, 'sonraki': '', 'beats': out}
+    if D.get('mekan'): J['mekan'] = D['mekan']
+    (K / f'{no}-short-{ad}.json').write_text(json.dumps(J, ensure_ascii=False, indent=1))
+c = lambda x, y, z: {'x': x, 'y': y, 'z': z}
+kur('01', 'helva', ['PATRON 40 DAKİKADIR YAZIYOR', 'ÇAYCI HAZIRLIKLI'], 'PATRON|NE YAZDI?', 'CEVABI 1. BÖLÜMDE', [['hayri', 'kahkaha'], ['burak', 'panik']], [
+    ('Kırk dakikadır ne yazıyor bu adam?', dict(cam='burak@1.9', ara=.15, muzik='fon')),
+    ("Tek parmakla yazıyor. Daha sayın'dadır.", dict(cam='selin@1.8', ara=.2)),
+    (2, dict(bekle=.95, cam=c(1230, 560, 1.1), set=dict(hayri=dict(on=True, x=1400, v=520, layer='front', poz='memnun', ek=['helva'])))),
+    ('Helva yaptım.', dict(cam='hayri@1.6', ara=.75, muzik='yok')),
+    ('Abi ben ölmedim!', dict(ara=.2, shake=6)),
+    ('Soğuyunca yeriz.', dict(cam='hayri@1.7', ara=1.0))])
+kur('01', 'nokta', ['PATRON SADECE', '"TAMAM." YAZDI'], 'BURAK|KOVULDU MU?', 'CEVABI 1. BÖLÜMDE', [['rifat', 'gozluk'], ['burak', 'panik']], [
+    ('Oh! Tamam demiş!', dict(cam='burak@1.7', ara=.1, araya=dict(bekle=1.3, insert='sohbet', efekt=[['bildirim', .1], ['dramatik', .35]], mesajlar=[
+        dict(k='Burak', s=['Patron zam sözünü yine', 'unuttu şimdi buraya'], gizli=True), dict(k='Rıfat Bey', s=['Tamam.'], buyuk=120, at=.1)]))),
+    ('Sonuna nokta koymuş.', dict(ara=.25)),
+    (1, dict(cam=c(1165, 540, 1), bekle=1.5)),
+    ("Kemal'e de nokta koymuştu.", dict(ara=.4)),
+    (1, dict(cam='burak+nermin', bekle=.9)),
+    (1, dict(bekle=2.6))])
+kur('02', 'imdat', ['5 DAKİKALIK TOPLANTI', '9. SAATİNDE'], 'BU TOPLANTIYI|KİM İSTEDİ?', 'HER SALI YENİ BÖLÜM', [['selin', 'parmak'], ['burak', 'panik']], [
+    ('İmdat! Kimse yok mu!', dict(odaEk=dict(karanlik=.62), omuz=True, ara=.15, efekt=[['guum', .18], ['guum', .8]], shake=5, muzik='gerilim')),
+    ('Kişi başı yarım kurabiye kaldı.', dict(ara=.2)),
+    ('Dokuz saat oldu.', dict(ara=.2)),
+    ('Bu beş dakikalık toplantıydı!', dict(ara=.15)),
+    ('Evet Burak. Beş dakikalıktı.', dict(ara=1.0))])
+kur('02', 'grafik', ['PATRONA SATIŞLARI', 'ANLATIRKEN...'], 'BU TOPLANTI|9 SAAT SÜRDÜ', 'DEVAMI 2. BÖLÜMDE', [['rifat', 'gozluk'], ['burak', 'panik']], [
+    ('O zaman tanışalım! Herkes kendini anlatsın.', dict(ara=.1, muzik='fon', simit=[[0, 725, 772, 'masa', .72]])),
+    ('Nermin Hanım, altı yıldır birlikte çalışıyoruz.', dict(ara=.15)),
+    ('Olsun. Sen hangi bölümdeydin evladım?', dict(ara=.25)),
+    (1, dict(bekle=.6)),
+    ('Satış efendim! Satışlar uçuyor!', dict(ara=.2)),
+    ('Grafik ters.', dict(ara=.2)),
+    (1, dict(bekle=1.7)),
+    ('Ters kalsın.', dict(ara=.9))])
