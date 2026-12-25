@@ -61,3 +61,20 @@ kur('02', 'grafik', ['PATRONA SATIŞLARI', 'ANLATIRKEN...'], 'BU TOPLANTI|9 SAAT
     ('Grafik ters.', dict(ara=.2)),
     (1, dict(bekle=1.7)),
     ('Ters kalsın.', dict(ara=.9))])
+# yayındaki iki Shorts'un tam ekran hali (Instagram / TikTok için)
+_mesaj = [dict(k='Nermin Hanım', s=['Günaydın mesai arkadaşlarım']), dict(k='Burak', s=['Patron zam sözünü yine', 'unuttu şimdi buraya'], gizli=True)]
+kur('01', 'grup-tam', ['PATRONU ÇEKİŞTİRDİ', 'YANLIŞ GRUPTA!'], 'PATRON|NE YAZDI?', 'CEVABI 1. BÖLÜMDE', [['rifat', 'gozluk'], ['burak', 'panik']], [
+    ('Burak, patron hakkında yazdığı şeyi şirket grubuna attı.', dict(cam2=None, cam='burak@1.75', dal=.78, ara=.1, muzik='gerilim', efekt=[['vuus', 0]],
+        set=dict(burak=dict(on=True, x=960, poz='sok', ek=['ter'], look='cam')),
+        araya=dict(bekle=1.7, insert='sohbet', yazan='Rıfat Bey', serit='RIFAT BEY YAZIYOR', titret=True, efekt=[['dramatik', .15], ['klavye', .5]], mesajlar=_mesaj))),
+    ('Sakin! O iş bende. Sildim.', dict(cam='burak@1.6', ara=.15)),
+    ('Herkesten sil mi dedin, benden sil mi?', dict(cam='selin@1.5', ara=.15, araya=dict(bekle=1.6, insert='sohbet', sil=True, efekt=[['tik', .75]], mesajlar=_mesaj))),
+    ('Benden.', dict(cam='burak@2.1', ara=.5, muzik='yok', set=dict(burak=dict(poz='saskin', look='cam', kucuk=.6)))),
+    ('Tebrikler. Mesajı göremeyen tek kişi sensin.', dict(cam='selin@1.5', ara=.7))], tam=True)
+kur('01', 'helva-tam', ['PATRON 40 DAKİKADIR', 'YAZIYOR...'], 'PATRON|NE YAZDI?', 'CEVABI 1. BÖLÜMDE', [['hayri', 'kahkaha'], ['burak', 'panik']], [
+    ('Kırk dakikadır ne yazıyor bu adam?', dict(cam='burak@1.75', dal=.78, ara=.15, muzik='fon', efekt=[['vuus', 0]])),
+    ("Tek parmakla yazıyor. Daha sayın'dadır.", dict(cam='selin@1.5', ara=.2)),
+    (2, dict(bekle=.95, cam=c(1300, 540, 1), set=dict(hayri=dict(on=True, x=1400, v=520, layer='front', poz='memnun', ek=['helva'])))),
+    ('Helva yaptım.', dict(cam='hayri@1.25', ara=.75, muzik='yok')),
+    ('Abi ben ölmedim!', dict(cam='burak@1.9', ara=.2, shake=6)),
+    ('Soğuyunca yeriz.', dict(cam='hayri@1.35', ara=1.0))], tam=True)

@@ -1,0 +1,186 @@
+{
+ "no": 1,
+ "dikey": true,
+ "hizli": true,
+ "baslik": [
+  "PATRON 40 DAKİKADIR",
+  "YAZIYOR..."
+ ],
+ "soru": "PATRON|NE YAZDI?",
+ "cagri": "CEVABI 1. BÖLÜMDE",
+ "sonKadro": [
+  [
+   "hayri",
+   "kahkaha"
+  ],
+  [
+   "burak",
+   "panik"
+  ]
+ ],
+ "sonraki": "",
+ "beats": [
+  {
+   "say": "burak",
+   "to": "selin",
+   "text": "Kırk dakikadır ne yazıyor bu adam?",
+   "ara": 0.15,
+   "set": {
+    "selin": {
+     "on": true,
+     "x": 420,
+     "poz": "notr",
+     "look": "cam",
+     "ek": [
+      "ag"
+     ],
+     "snap": true
+    },
+    "burak": {
+     "on": true,
+     "x": 960,
+     "poz": "bezgin",
+     "ek": [
+      "sakal"
+     ],
+     "look": null,
+     "kucuk": 1,
+     "titre": false,
+     "snap": true
+    }
+   },
+   "oda": {},
+   "cam": "burak@1.75",
+   "dal": 0.78,
+   "muzik": "fon",
+   "efekt": [
+    [
+     "vuus",
+     0
+    ]
+   ]
+  },
+  {
+   "say": "selin",
+   "to": "burak",
+   "text": "Tek parmakla yazıyor. Daha sayın'dadır.",
+   "ara": 0.2,
+   "set": {
+    "selin": {
+     "look": null
+    }
+   },
+   "cam": "selin@1.5"
+  },
+  {
+   "bekle": 0.95,
+   "cam": {
+    "x": 1300,
+    "y": 540,
+    "z": 1
+   },
+   "focus": "hayri",
+   "efekt": [
+    [
+     "adim",
+     0.1
+    ],
+    [
+     "adim",
+     0.5
+    ],
+    [
+     "adim",
+     0.9
+    ],
+    [
+     "adim",
+     1.3
+    ]
+   ],
+   "set": {
+    "hayri": {
+     "x": 1400,
+     "v": 520,
+     "on": true,
+     "layer": "front",
+     "poz": "memnun",
+     "ek": [
+      "helva"
+     ]
+    }
+   }
+  },
+  {
+   "say": "hayri",
+   "isimSag": true,
+   "to": "burak",
+   "text": "Helva yaptım.",
+   "ara": 0.75,
+   "efekt": [
+    [
+     "dramatik",
+     1.25
+    ]
+   ],
+   "set": {
+    "hayri": {
+     "poz": "memnun"
+    }
+   },
+   "cam": "hayri@1.25",
+   "muzik": "yok"
+  },
+  {
+   "say": "burak",
+   "to": "hayri",
+   "cam": "burak@1.9",
+   "tiz": 1.05,
+   "text": "Abi ben ölmedim!",
+   "ara": 0.2,
+   "set": {
+    "burak": {
+     "poz": "saskin",
+     "ek": [
+      "ter"
+     ]
+    }
+   },
+   "shake": 6
+  },
+  {
+   "say": "hayri",
+   "to": "burak",
+   "text": "Soğuyunca yeriz.",
+   "ara": 1.0,
+   "efekt": [
+    [
+     "boing",
+     1.5
+    ]
+   ],
+   "set": {
+    "hayri": {
+     "poz": "notr"
+    }
+   },
+   "cam": "hayri@1.35"
+  },
+  {
+   "card": "son",
+   "bekle": 1.6,
+   "muzik": "yok",
+   "efekt": [
+    [
+     "supriz",
+     0
+    ],
+    [
+     "vuus",
+     0
+    ]
+   ]
+  }
+ ],
+ "tam": true
+}
