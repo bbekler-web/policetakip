@@ -10,5 +10,11 @@
         "ad": "Kampanya şartları",
         "metin": "Kampanya şartları. Mağazamızdaki istediğiniz herhangi iki üründe geçerlidir. Kampanya, fiyatı düşük olan ürün üzerinden uygulanır. Stoklarla sınırlıdır.",
         "dosya": "sesler/kampanya-sartlari.mp3"
+    },
+    {
+        "id": "gomlek",
+        "ad": "Gömlek 399,95 – 2.si 199,95",
+        "metin": "Gömlek üç yüz doksan dokuz lira doksan beş kuruş. İkincisi yüz doksan dokuz lira doksan beş kuruş.",
+        "dosya": "sesler/gomlek.mp3"
     }
 ]
