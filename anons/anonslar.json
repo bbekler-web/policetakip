@@ -20,7 +20,8 @@
     {
         "id": "fiyatlar",
         "ad": "Fiyatlar – 2.si %50 indirimli",
-        "metin": "Triko iki yüz kırk dokuz doksan beş. Gömlek beş yüz doksan dokuz doksan beş. Sweat beş yüz doksan dokuz doksan beş. Mont iki bin dört yüz doksan dokuz doksan beş. Kaban üç bin dokuz yüz doksan dokuz doksan beş. İkincisi yüzde elli indirimli. Bu fırsatı kaçırmayın!",
-        "dosya": "sesler/fiyatlar.mp3"
+        "metin": "Triko iki yüz kırk dokuz doksan beş. Gömlek beş yüz doksan dokuz doksan beş. Sweat beş yüz doksan dokuz doksan beş. Mont iki bin dört yüz doksan dokuz doksan beş. Kaban üç bin dokuz yüz doksan dokuz doksan beş. İkincisi yüzde elli indirimli. Bu fırsatı kaçırmayın! Kampanya stoklarla sınırlıdır.",
+        "dosya": "sesler/fiyatlar.mp3",
+        "okunus": "Triko iki yüz kırk dokuz doksan beş. Gömlek beş yüz doksan dokuz doksan beş. Svit beş yüz doksan dokuz doksan beş. Mont iki bin dört yüz doksan dokuz doksan beş. Kaban üç bin dokuz yüz doksan dokuz doksan beş. İkincisi yüzde elli indirimli. Bu fırsatı kaçırmayın! Kampanya stoklarla sınırlıdır."
     }
 ]

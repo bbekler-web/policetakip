@@ -42,5 +42,5 @@ def seslendir(metin, hedef):
 for a in json.loads((KOK / "anonslar.json").read_text("utf-8")):
     hedef = KOK / a["dosya"]
     if a.get("metin") and (a["id"] in sys.argv[1:] or (len(sys.argv) == 1 and not hedef.exists())):
-        seslendir(a["metin"], hedef)
+        seslendir(a.get("okunus", a["metin"]), hedef)  # okunus: telaffuz için farklı yazım
         print("üretildi:", hedef.name)
