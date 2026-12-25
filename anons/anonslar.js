@@ -1,6 +1,18 @@
 // uret.py tarafından yazılır; anonslar.json'u düzenleyin.
 window.ANONSLAR = [
  {
+  "id": "kampanya",
+  "ad": "2. ürüne %50 indirim",
+  "grup": "Kampanya",
+  "metin": "Değerli müşterilerimiz, mağazamızda ikinci ürüne yüzde elli indirim kampanyası vardır. Kampanyamız tüm ürünlerde geçerlidir. Keyifli alışverişler dileriz."
+ },
+ {
+  "id": "kampanya-sartlari",
+  "ad": "Kampanya şartları",
+  "grup": "Kampanya",
+  "metin": "Değerli müşterilerimiz, ikinci ürüne yüzde elli indirim kampanyamızın şartları şöyledir: Kampanya, mağazamızdaki istediğiniz herhangi iki üründe geçerlidir. İndirim, fiyatı düşük olan ürün üzerinden uygulanır. Kampanyamız stoklarla sınırlıdır."
+ },
+ {
   "id": "hos-geldiniz",
   "ad": "Hoş geldiniz",
   "grup": "Müşteri",
