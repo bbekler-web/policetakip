@@ -3,7 +3,7 @@
  "dikey": true,
  "hizli": true,
  "baslik": [
-  "PATRON SADECE",
+  "PATRON",
   "\"TAMAM.\" YAZDI"
  ],
  "soru": "BURAK|KOVULDU MU?",
@@ -47,14 +47,21 @@
     },
     "nermin": {
      "on": true,
-     "x": 1370,
+     "x": 1235,
      "poz": "notr",
      "look": null,
      "snap": true
     }
    },
    "oda": {},
-   "cam": "burak@1.7"
+   "cam": "burak@1.75",
+   "dal": 0.78,
+   "efekt": [
+    [
+     "vuus",
+     0
+    ]
+   ]
   },
   {
    "bekle": 1.3,
@@ -91,7 +98,7 @@
   {
    "say": "selin",
    "to": "burak",
-   "cam": "selin@2.1",
+   "cam": "selin@1.5",
    "text": "Sonuna nokta koymuş.",
    "ara": 0.25,
    "muzik": "yok",
@@ -103,11 +110,7 @@
   },
   {
    "bekle": 1.5,
-   "cam": {
-    "x": 1165,
-    "y": 540,
-    "z": 1
-   },
+   "cam": "burak@1.35",
    "simsek": true,
    "shake": 16,
    "efekt": [
@@ -134,7 +137,7 @@
   {
    "say": "nermin",
    "to": "burak",
-   "cam": "nermin@2",
+   "cam": "nermin@1.5",
    "muzik": "gerilim",
    "text": "Kemal'e de nokta koymuştu.",
    "ara": 0.4,
@@ -199,5 +202,6 @@
     ]
    ]
   }
- ]
+ ],
+ "tam": true
 }

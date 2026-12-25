@@ -3,7 +3,7 @@
 Kural: ilk söz ilk yarım saniyede, tek espri, 15-25 sn, son ekran 1,6 sn."""
 import json, pathlib, copy
 K = pathlib.Path(__file__).resolve().parent.parent / 'bolumler'
-def kur(no, ad, baslik, soru, cagri, kadro, secim):
+def kur(no, ad, baslik, soru, cagri, kadro, secim, tam=False):
     D = json.loads((K / f'{no}.json').read_text()); B = D['beats']; out = []; son = -1
     for anahtar, ek in secim:
         i = next(i for i, b in enumerate(B) if i > son and (b.get('text') == anahtar if isinstance(anahtar, str) else i == son + anahtar))
@@ -27,6 +27,7 @@ def kur(no, ad, baslik, soru, cagri, kadro, secim):
     out[0].setdefault('muzik', 'fon')
     out.append({'card': 'son', 'bekle': 1.6, 'muzik': 'yok', 'efekt': [['supriz', 0], ['vuus', 0]]})
     J = {'no': int(no), 'dikey': True, 'hizli': True, 'baslik': baslik, 'soru': soru, 'cagri': cagri, 'sonKadro': kadro, 'sonraki': '', 'beats': out}
+    if tam: J['tam'] = True  # tam ekran düzen: bant yok, kamera yüze dalar
     if D.get('mekan'): J['mekan'] = D['mekan']
     (K / f'{no}-short-{ad}.json').write_text(json.dumps(J, ensure_ascii=False, indent=1))
 c = lambda x, y, z: {'x': x, 'y': y, 'z': z}
@@ -37,14 +38,14 @@ kur('01', 'helva', ['PATRON 40 DAKİKADIR YAZIYOR', 'ÇAYCI HAZIRLIKLI'], 'PATRO
     ('Helva yaptım.', dict(cam='hayri@1.6', ara=.75, muzik='yok')),
     ('Abi ben ölmedim!', dict(ara=.2, shake=6)),
     ('Soğuyunca yeriz.', dict(cam='hayri@1.7', ara=1.0))])
-kur('01', 'nokta', ['PATRON SADECE', '"TAMAM." YAZDI'], 'BURAK|KOVULDU MU?', 'CEVABI 1. BÖLÜMDE', [['rifat', 'gozluk'], ['burak', 'panik']], [
-    ('Oh! Tamam demiş!', dict(cam='burak@1.7', ara=.1, araya=dict(bekle=1.3, insert='sohbet', efekt=[['bildirim', .1], ['dramatik', .35]], mesajlar=[
+kur('01', 'nokta', ['PATRON', '"TAMAM." YAZDI'], 'BURAK|KOVULDU MU?', 'CEVABI 1. BÖLÜMDE', [['rifat', 'gozluk'], ['burak', 'panik']], [
+    ('Oh! Tamam demiş!', dict(cam='burak@1.75', dal=.78, ara=.1, efekt=[['vuus', 0]], set=dict(nermin=dict(x=1235)), araya=dict(bekle=1.3, insert='sohbet', efekt=[['bildirim', .1], ['dramatik', .35]], mesajlar=[
         dict(k='Burak', s=['Patron zam sözünü yine', 'unuttu şimdi buraya'], gizli=True), dict(k='Rıfat Bey', s=['Tamam.'], buyuk=120, at=.1)]))),
-    ('Sonuna nokta koymuş.', dict(ara=.25)),
-    (1, dict(cam=c(1165, 540, 1), bekle=1.5)),
-    ("Kemal'e de nokta koymuştu.", dict(ara=.4)),
+    ('Sonuna nokta koymuş.', dict(ara=.25, cam='selin@1.5')),
+    (1, dict(cam='burak@1.35', bekle=1.5)),
+    ("Kemal'e de nokta koymuştu.", dict(ara=.4, cam='nermin@1.5')),
     (1, dict(cam='burak+nermin', bekle=.9)),
-    (1, dict(bekle=2.6))])
+    (1, dict(bekle=2.6))], tam=True)
 kur('02', 'imdat', ['5 DAKİKALIK TOPLANTI', '9. SAATİNDE'], 'BU TOPLANTIYI|KİM İSTEDİ?', 'HER SALI YENİ BÖLÜM', [['selin', 'parmak'], ['burak', 'panik']], [
     ('İmdat! Kimse yok mu!', dict(odaEk=dict(karanlik=.62), omuz=True, ara=.15, efekt=[['guum', .18], ['guum', .8]], shake=5, muzik='gerilim')),
     ('Kişi başı yarım kurabiye kaldı.', dict(ara=.2)),
