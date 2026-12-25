@@ -150,23 +150,49 @@ function yollar(a) {
   const ad = a.dosya ? a.dosya.split('/').pop() : `${a.id}.mp3`;
   return [...new Set([a.dosya || `sesler/${ad}`, `sesler/${ad}`, ad])];
 }
-async function sebep(a, hata) {
-  if (hata.name === 'NotAllowedError') return 'Tarayıcı sesi engelledi. Anonsa bir kez basın.';
-  const adres = new URL(a.yol || yollar(a)[0], location.href).href;
-  try {
-    const y = await fetch(adres, { method: 'HEAD', cache: 'no-store' });
-    if (y.status === 404) return `Ses dosyası sitede yok: ${adres}`;
-    if (!y.ok) return `Site ses dosyasını vermiyor (hata ${y.status}): ${adres}`;
-    if (/text\/html/.test(y.headers.get('content-type'))) return `Bu adreste ses yerine sayfa var: ${adres}`;
-    return `Ses dosyası bozuk veya desteklenmiyor: ${adres}`;
-  } catch { return `Ses dosyasına ulaşılamadı: ${adres}`; }
+let engel = '';
+document.addEventListener('securitypolicyviolation', e => { engel = e.effectiveDirective; });
+
+// Tarayıcı dosyayı çalamazsa sunucudan önbelleksiz taze kopya indirir.
+// Sağlamsa yolunu o kopyaya çevirip '' döner, değilse sebebi yazar.
+async function kurtar(a) {
+  let sebep = '';
+  for (const yol of yollar(a)) {
+    const adres = new URL(yol, location.href).href;
+    let m;
+    try {
+      const y = await fetch(`${adres}?t=${Date.now()}`, { cache: 'no-store' });
+      const tur = y.headers.get('content-type') || 'tür yok';
+      if (y.status === 404) m = `Ses dosyası sitede yok: ${adres}`;
+      else if (!y.ok) m = `Site ses dosyasını vermiyor (hata ${y.status}): ${adres}`;
+      else {
+        const veri = await y.arrayBuffer(), bas = new Uint8Array(veri, 0, Math.min(4, veri.byteLength));
+        const mp3 = (bas[0] === 0x49 && bas[1] === 0x44 && bas[2] === 0x33) || (bas[0] === 0xff && (bas[1] & 0xe0) === 0xe0);
+        if (veri.byteLength && (mp3 || !/\.mp3$/i.test(yol))) {
+          a.yol = URL.createObjectURL(new Blob([veri], { type: /^audio\//.test(tur) ? tur : mp3 ? 'audio/mpeg' : '' }));
+          a.bilgi = `${veri.byteLength} bayt, ${tur}, mp3 desteği: ${ses.canPlayType('audio/mpeg') || 'yok'}`;
+          return '';
+        }
+        m = `Sitedeki dosya bozuk (${veri.byteLength} bayt, ${tur}, ilk baytlar: ${[...bas].map(x => x.toString(16).padStart(2, '0')).join(' ') || '-'}): ${adres}`;
+      }
+    } catch { m = `Ses dosyasına ulaşılamadı${engel ? ` (site güvenlik kuralı: ${engel})` : ''}: ${adres}`; }
+    sebep = sebep || m;
+  }
+  return sebep;
 }
 function baslat(a) {
   // Başka anonsa geçilince eski play() iptal olur; bu bir hata değildir.
   ses.play().catch(async h => {
     if (aktif !== a.id) return;
-    const m = await sebep(a, h);
-    if (aktif === a.id) durdur(`"${a.ad}" çalınamadı. ${m}`);
+    let m;
+    if (h.name === 'NotAllowedError') m = 'Tarayıcı sesi engelledi. Anonsa bir kez daha basın.';
+    else if (a.bilgi) m = `Dosya sağlam görünüyor ama tarayıcı çalamıyor (${a.bilgi}${engel ? `, site güvenlik kuralı: ${engel}` : ''}).`;
+    else {
+      m = await kurtar(a);
+      if (aktif !== a.id) return;
+      if (!m) { ses.src = a.yol; baslat(a); return; }
+    }
+    durdur(`"${a.ad}" çalınamadı. ${m}`);
   });
 }
 function cal(a) {
