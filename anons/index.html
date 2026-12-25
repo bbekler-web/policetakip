@@ -45,6 +45,23 @@ form{display:flex;flex-wrap:wrap;gap:14px;align-items:end;padding:4px 16px 0}
 form label{display:grid;gap:4px;font-size:14px;max-width:100%}
 input[type=file]{max-width:100%;min-height:44px;padding-top:8px}
 .not{font-size:14px;color:var(--soluk);margin:12px 16px 16px}
+#radyo{margin-top:28px;background:var(--koyu);color:#fff;border-radius:6px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
+#radyoAc{width:60px;height:60px;border-radius:50%;border:0;background:var(--kirmizi);display:grid;place-items:center;flex:none}
+#radyoAc::before{content:"";width:18px;height:22px;margin-left:4px;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
+#radyo.acik #radyoAc::before{width:20px;height:20px;margin:0;clip-path:polygon(0 0,35% 0,35% 100%,65% 100%,65% 0,100% 0,100% 100%,0 100%)}
+#radyo :focus-visible{outline-color:#fff}
+#radyoAd{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
+#radyoAd b{display:block;font-size:18px;font-weight:600}
+#radyoAd span{font-size:14px;color:#cfcfd4}
+#gec{min-height:44px;padding:8px 16px;background:none;border:1px solid #77777e;border-radius:4px}
+#gec:disabled{opacity:.45;cursor:default}
+#radyo label{display:grid;gap:6px;font-size:14px;color:#cfcfd4}
+input[type=range]{width:150px;min-height:28px;accent-color:var(--kirmizi)}
+h3{font-size:16px;font-weight:600;margin:0;padding:18px 16px 8px}
+#sifreAlan{display:grid;gap:4px;font-size:14px;padding:4px 16px 0;max-width:320px}
+#sarkiListe{list-style:none;margin:0;padding:8px 16px 16px}
+#sarkiListe li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;border-top:1px solid var(--cizgi);overflow-wrap:anywhere}
+#sarkiListe button{min-height:38px;padding:4px 14px;background:var(--kart);border:1px solid var(--cizgi);border-radius:4px}
 footer{position:sticky;bottom:0;background:var(--kart);border-top:1px solid var(--cizgi);box-shadow:0 -4px 16px rgb(0 0 0/.07)}
 #ilerleme{height:4px;background:var(--kirmizi);width:100%;transform:scaleX(0);transform-origin:left}
 footer .en{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:12px}
@@ -61,17 +78,31 @@ footer .en{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-
   <div id="saat"></div>
 </div></header>
 <main class="en">
+  <section id="radyo" aria-label="Mağaza radyosu">
+    <button id="radyoAc" aria-label="Radyoyu başlat"></button>
+    <div id="radyoAd"><b>Mağaza Radyosu</b><span role="status"></span></div>
+    <button id="gec" disabled>Sonraki şarkı</button>
+    <label>Müzik sesi <input type="range" id="muzikSes" min="0" max="100" value="50"></label>
+    <label>Anons sesi <input type="range" id="anonsSes" min="0" max="100" value="100"></label>
+  </section>
   <h2>Anonslar</h2>
   <div id="liste" class="izgara"></div>
   <details id="yonet">
-    <summary>Anons ekle / sil</summary>
+    <summary>Anons ve şarkı ekle / sil</summary>
+    <label id="sifreAlan">Şifre <input type="password" id="sifre" autocomplete="current-password"></label>
+    <h3>Anons ekle</h3>
     <form id="ekle">
-      <label>Anons adı <input type="text" name="ad" id="ad" required maxlength="60"></label>
-      <label>Ses dosyası <input type="file" name="ses" id="dosya" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.opus,.webm" required></label>
-      <label>Şifre <input type="password" name="sifre" id="sifre" autocomplete="current-password" required></label>
+      <label>Anons adı <input type="text" id="ad" required maxlength="60"></label>
+      <label>Ses dosyası <input type="file" id="dosya" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.opus,.webm" required></label>
       <button class="dugme" id="gonder">Siteye ekle</button>
     </form>
-    <p class="not">Eklenen anons siteye kaydedilir ve tüm cihazlarda görünür. Silmek için şifreyi yazıp anonsun üzerindeki Sil düğmesine basın.</p>
+    <p class="not">Silmek için anonsun üzerindeki Sil düğmesine basın.</p>
+    <h3>Radyoya şarkı ekle</h3>
+    <form id="sarkiEkle">
+      <label>Şarkılar (birden fazla seçilebilir) <input type="file" id="sarkiDosya" multiple accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.opus,.webm" required></label>
+      <button class="dugme" id="sarkiGonder">Radyoya ekle</button>
+    </form>
+    <ul id="sarkiListe"></ul>
   </details>
 </main>
 <footer>
@@ -111,6 +142,7 @@ function bekleme() {
 function durdur(mesaj = bekleme()) {
   aktif = null;
   ses.pause();
+  kis(false);
   $('ilerleme').style.transform = '';
   $('durum').textContent = mesaj;
   guncelle();
@@ -123,9 +155,9 @@ function planiKaldir(id) {
 let uyanik = null;
 async function uyanikTut() {
   if (!navigator.wakeLock) return;
-  if (!plan.size) { if (uyanik) uyanik.release(); uyanik = null; return; }
+  if (!plan.size && !radyo) { if (uyanik) uyanik.release(); uyanik = null; return; }
   if (document.hidden || (uyanik && !uyanik.released)) return;
-  try { uyanik = await navigator.wakeLock.request('screen'); if (!plan.size) uyanikTut(); } catch {}
+  try { uyanik = await navigator.wakeLock.request('screen'); if (!plan.size && !radyo) uyanikTut(); } catch {}
 }
 document.addEventListener('visibilitychange', uyanikTut);
 
@@ -197,6 +229,7 @@ function baslat(a) {
 }
 function cal(a) {
   aktif = a.id;
+  kis(true);
   kalan = Number($('tekrar').value) - 1;
   ses.src = a.yol || yollar(a)[0];
   $('ilerleme').style.transform = '';
@@ -274,8 +307,13 @@ async function gonder(veri) {
   if (!y.ok) throw new Error(c.mesaj);
   return c.mesaj;
 }
+function sifreVar() {
+  if ($('sifre').value) return true;
+  $('durum').textContent = 'Önce şifreyi yazın.'; $('sifre').focus();
+  return false;
+}
 async function sil(a) {
-  if (!$('sifre').value) { $('durum').textContent = 'Silmek için önce şifreyi yazın.'; $('sifre').focus(); return; }
+  if (!sifreVar()) return;
   if (!confirm(`"${a.ad}" siteden silinsin mi?`)) return;
   const v = new FormData();
   v.set('islem', 'sil'); v.set('id', a.id); v.set('sifre', $('sifre').value);
@@ -288,8 +326,9 @@ async function sil(a) {
 }
 $('ekle').onsubmit = async e => {
   e.preventDefault();
-  const v = new FormData(e.target);
-  v.set('islem', 'ekle');
+  if (!sifreVar()) return;
+  const v = new FormData();
+  v.set('islem', 'ekle'); v.set('ad', $('ad').value); v.set('ses', $('dosya').files[0]); v.set('sifre', $('sifre').value);
   $('gonder').disabled = true;
   $('durum').textContent = 'Yükleniyor…';
   try {
@@ -301,12 +340,124 @@ $('ekle').onsubmit = async e => {
 };
 $('yonet').ontoggle = ciz;
 
+// --- Radyo: muzik/ klasöründeki şarkıları karışık sırayla çalar, anons sırasında kısılır ---
+const muzik = new Audio();
+let radyo = false, sarkilar = [], sira = [], calan = '', hataSayisi = 0, kisik = false, baglam = null, kazanc = null;
+const sarkiAdi = d => d.replace(/\.[^.]+$/, '');
+
+// Ses düzeyi Web Audio ile ayarlanır: geçişler arka plandaki sekmede de yumuşak kalır.
+function sesiAyarla(sure = .1) {
+  if (!kazanc) return;
+  const hedef = ($('muzikSes').value / 100) ** 2 * (kisik ? .08 : 1), t = baglam.currentTime;
+  kazanc.gain.cancelScheduledValues(t);
+  kazanc.gain.setTargetAtTime(hedef, t, sure / 3);
+}
+function kis(k) { if (kisik !== k) { kisik = k; sesiAyarla(k ? .5 : 2); } }
+
+function radyoYaz(m) {
+  $('radyo').classList.toggle('acik', radyo);
+  $('radyoAc').setAttribute('aria-label', radyo ? 'Radyoyu durdur' : 'Radyoyu başlat');
+  $('gec').disabled = !radyo;
+  document.querySelector('#radyoAd span').textContent = m ||
+    (radyo ? `Çalıyor: ${sarkiAdi(calan)}` : sarkilar.length ? `${sarkilar.length} şarkı hazır` : 'Henüz şarkı yok. Aşağıdaki bölümden ekleyin.');
+}
+function sonraki() {
+  sira = sira.filter(x => sarkilar.includes(x));
+  if (!sira.length) {
+    sira = [...sarkilar];
+    for (let i = sira.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [sira[i], sira[j]] = [sira[j], sira[i]]; }
+    if (sira.length > 1 && sira[0] === calan) sira.push(sira.shift());
+  }
+  if (!sira.length) { radyoDur(); return; }
+  calan = sira.shift();
+  muzik.src = `muzik/${encodeURIComponent(calan)}`;
+  radyoYaz();
+  muzik.play().catch(h => { if (h.name === 'NotAllowedError') radyoDur('Tarayıcı sesi engelledi. Yeniden başlatın.'); });
+}
+function radyoDur(m) { radyo = false; muzik.pause(); radyoYaz(m); uyanikTut(); }
+muzik.onended = () => { if (radyo) sonraki(); };
+muzik.onplaying = () => { hataSayisi = 0; };
+muzik.onerror = () => {
+  if (!radyo) return;
+  if (++hataSayisi >= Math.min(sarkilar.length, 10)) { radyoDur('Şarkılar çalınamadı. İnternet bağlantısını ve muzik klasörünü kontrol edin.'); return; }
+  setTimeout(() => { if (radyo) sonraki(); }, 1000);
+};
+$('radyoAc').onclick = async () => {
+  if (radyo) { radyoDur(); return; }
+  if (!baglam) {
+    baglam = new AudioContext();
+    kazanc = baglam.createGain();
+    kazanc.gain.value = 0;
+    baglam.createMediaElementSource(muzik).connect(kazanc).connect(baglam.destination);
+  }
+  baglam.resume();
+  if (!sarkilar.length) await sarkilariYukle();
+  if (!sarkilar.length) { radyoYaz(); return; }
+  radyo = true; hataSayisi = 0;
+  sesiAyarla(1); sonraki(); uyanikTut();
+};
+$('gec').onclick = () => sonraki();
+for (const id of ['muzikSes', 'anonsSes']) {
+  try { $(id).value = localStorage.getItem(id) ?? $(id).value; } catch {}
+  $(id).oninput = () => {
+    try { localStorage.setItem(id, $(id).value); } catch {}
+    ses.volume = ($('anonsSes').value / 100) ** 2;
+    sesiAyarla();
+  };
+}
+ses.volume = ($('anonsSes').value / 100) ** 2;
+
+async function sarkilariYukle() {
+  try {
+    const y = await fetch('api.php?muzik', { cache: 'no-store' });
+    sarkilar = await y.json();
+  } catch { radyoYaz('Şarkı listesi yüklenemedi.'); return; }
+  $('sarkiListe').replaceChildren(...sarkilar.map(d => {
+    const li = yap('li', ''), b = yap('button', 'Sil');
+    b.type = 'button';
+    b.setAttribute('aria-label', `${sarkiAdi(d)} şarkısını sil`);
+    b.onclick = () => sarkiSil(d);
+    li.append(yap('span', sarkiAdi(d)), b);
+    return li;
+  }));
+  radyoYaz();
+}
+async function sarkiSil(d) {
+  if (!sifreVar() || !confirm(`"${sarkiAdi(d)}" radyodan silinsin mi?`)) return;
+  const v = new FormData();
+  v.set('islem', 'muzik-sil'); v.set('dosya', d); v.set('sifre', $('sifre').value);
+  try {
+    const m = await gonder(v);
+    await sarkilariYukle();
+    if (radyo && calan === d) sonraki();
+    $('durum').textContent = m;
+  } catch (h) { $('durum').textContent = h.message; }
+}
+$('sarkiEkle').onsubmit = async e => {
+  e.preventDefault();
+  if (!sifreVar()) return;
+  const dosyalar = [...$('sarkiDosya').files];
+  let n = 0, hata = '';
+  $('sarkiGonder').disabled = true;
+  for (const f of dosyalar) {
+    $('durum').textContent = `Şarkı yükleniyor: ${n + 1} / ${dosyalar.length}`;
+    const v = new FormData();
+    v.set('islem', 'muzik-ekle'); v.set('ses', f); v.set('sifre', $('sifre').value);
+    try { await gonder(v); n++; } catch (h) { hata = `${f.name}: ${h.message}`; break; }
+  }
+  await sarkilariYukle();
+  $('durum').textContent = hata ? `${n} şarkı eklendi, sonra durdu. ${hata}` : `${n} şarkı eklendi.`;
+  if (!hata) $('sarkiDosya').value = '';
+  $('sarkiGonder').disabled = false;
+};
+
 function saat() {
   const t = new Date(), b = yap('b', t.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }));
   $('saat').replaceChildren(b, t.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' }));
 }
 saat(); setInterval(saat, 1000);
 yukle();
+sarkilariYukle();
 </script>
 </body>
 </html>

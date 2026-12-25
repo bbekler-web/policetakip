@@ -10,3 +10,7 @@ Anons adına basınca ses çalar. PHP destekli bir sunucu gerekir.
 3. Sayfadaki "Anons ekle / sil" bölümünden yeni anonsları ekleyin. Ses `sesler/` klasörüne, adı `anonslar.json` dosyasına yazılır.
 
 Siteyi sonradan güncellerken `anonslar.json` ve `sesler/` üzerine yazmayın; siteden eklenen anonslar oradadır.
+
+### Radyo
+
+`muzik/` klasöründeki her ses dosyası radyoda karışık sırayla çalar; dosya adı şarkı adıdır. Şarkılar siteden ya da hosting panelinden eklenebilir. Anons sırasında müzik kısılır. `.user.ini` yükleme sınırını 32 MB yapar.
