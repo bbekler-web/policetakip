@@ -75,7 +75,7 @@ footer .en{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-
     <button id="durdur" class="dugme" disabled>Durdur</button>
   </div>
 </footer>
-<script src="anonslar.js?v=3"></script>
+<script src="anonslar.js?v=4"></script>
 <script>
 const $ = id => document.getElementById(id);
 const ses = new Audio();
@@ -97,7 +97,7 @@ function cal(a, dugme) {
   aktif = a;
   kalan = Number($('tekrar').value) - 1;
   if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null; }
-  ses.src = a.dosya ? (blobUrl = URL.createObjectURL(a.dosya)) : `sesler/${a.id}.mp3`;
+  ses.src = a.dosya ? (blobUrl = URL.createObjectURL(a.dosya)) : a.ses || `sesler/${a.id}.mp3`;
   dugme.classList.add('caliyor');
   $('durdur').disabled = false;
   $('durum').textContent = `Çalıyor: ${a.ad}`;
