@@ -45,6 +45,8 @@ for a in liste:
     if a["id"] in sys.argv[1:] or (len(sys.argv) == 1 and not hedef.exists()):
         seslendir(a["metin"], hedef)
         print("üretildi:", hedef.name)
+    a["sure"] = round(float(subprocess.check_output(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(hedef)])))
 (KOK / "anonslar.js").write_text(
     "// uret.py tarafından yazılır; anonslar.json'u düzenleyin.\nwindow.ANONSLAR = "
     + json.dumps(liste, ensure_ascii=False, indent=1) + ";\n", "utf-8")
