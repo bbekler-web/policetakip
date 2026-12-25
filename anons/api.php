@@ -1,0 +1,80 @@
+<?php
+// Anons ekler veya siler: ses sesler/ klasörüne, adı anonslar.json'a yazılır.
+// Şifre sifre.php içindedir:  <?php return 'şifreniz';
+ini_set('display_errors', '0');
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store');
+
+function bitir($kod, $mesaj) {
+    http_response_code($kod);
+    echo json_encode(['mesaj' => $mesaj], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') bitir(405, 'Geçersiz istek.');
+if (!$_POST) bitir(413, 'Dosya sunucunun izin verdiğinden büyük (sınır: ' . ini_get('post_max_size') . ').');
+
+function alan($ad) {
+    return isset($_POST[$ad]) && is_string($_POST[$ad]) ? trim($_POST[$ad]) : '';
+}
+
+$sifre = is_file(__DIR__ . '/sifre.php') ? include __DIR__ . '/sifre.php' : '';
+if (!is_string($sifre) || $sifre === '') bitir(500, 'sifre.php dosyası sunucuda yok.');
+if (!hash_equals($sifre, alan('sifre'))) {
+    sleep(1);
+    bitir(403, 'Şifre yanlış.');
+}
+
+// Aynı anda gelen iki istek birbirinin kaydını ezmesin.
+$kilit = @fopen(__DIR__ . '/sesler/.kilit', 'c');
+if (!$kilit || !flock($kilit, LOCK_EX)) bitir(500, 'sesler klasörüne yazılamıyor. Klasör iznini kontrol edin.');
+
+$listeYolu = __DIR__ . '/anonslar.json';
+$liste = json_decode((string) @file_get_contents($listeYolu), true);
+if (!is_array($liste)) bitir(500, 'anonslar.json okunamadı.');
+
+function kaydet($liste) {
+    global $listeYolu;
+    $json = json_encode(array_values($liste), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+    $gecici = $listeYolu . '.tmp';
+    return $json !== false && @file_put_contents($gecici, $json) === strlen($json) && @rename($gecici, $listeYolu);
+}
+
+if (alan('islem') === 'sil') {
+    foreach ($liste as $i => $a) {
+        if ($a['id'] !== alan('id')) continue;
+        unset($liste[$i]);
+        if (!kaydet($liste)) bitir(500, 'Liste kaydedilemedi. Klasör iznini kontrol edin.');
+        @unlink(__DIR__ . '/sesler/' . basename($a['dosya']));
+        bitir(200, 'Silindi: ' . $a['ad']);
+    }
+    bitir(404, 'Anons bulunamadı.');
+}
+if (alan('islem') !== 'ekle') bitir(400, 'Geçersiz istek.');
+
+$ad = alan('ad');
+if (!preg_match('/^[^\p{C}]{1,60}$/u', $ad)) bitir(400, 'Anons adı 1-60 karakter olmalı.');
+$d = $_FILES['ses'] ?? null;
+if (!$d || !is_int($d['error'])) bitir(400, 'Ses dosyası seçin.');
+if ($d['error'] === UPLOAD_ERR_INI_SIZE) bitir(413, 'Dosya sunucunun izin verdiğinden büyük (sınır: ' . ini_get('upload_max_filesize') . ').');
+if ($d['error'] !== UPLOAD_ERR_OK) bitir(400, 'Ses dosyası yüklenemedi.');
+
+$uzanti = strtolower(pathinfo($d['name'], PATHINFO_EXTENSION));
+if (!in_array($uzanti, ['mp3', 'm4a', 'aac', 'wav', 'ogg', 'opus', 'webm'], true)) bitir(400, 'Yalnızca ses dosyası yüklenebilir (mp3, m4a, wav, ogg).');
+if (function_exists('mime_content_type')) {
+    $tur = (string) mime_content_type($d['tmp_name']);
+    if (!preg_match('#^(audio/|video/(mp4|webm|ogg|3gpp)|application/(ogg|octet-stream))#', $tur)) bitir(400, 'Bu dosya bir ses kaydı değil.');
+}
+
+$kok = strtolower(strtr($ad, ['ç'=>'c','Ç'=>'c','ğ'=>'g','Ğ'=>'g','ı'=>'i','İ'=>'i','ö'=>'o','Ö'=>'o','ş'=>'s','Ş'=>'s','ü'=>'u','Ü'=>'u']));
+$kok = trim(preg_replace('/[^a-z0-9]+/', '-', $kok), '-') ?: 'anons';
+$id = $kok . '-' . bin2hex(random_bytes(3));
+$dosya = "sesler/$id.$uzanti";
+if (!@move_uploaded_file($d['tmp_name'], __DIR__ . '/' . $dosya)) bitir(500, 'Ses kaydedilemedi. sesler klasörünün iznini kontrol edin.');
+@chmod(__DIR__ . '/' . $dosya, 0644);
+$liste[] = ['id' => $id, 'ad' => $ad, 'dosya' => $dosya];
+if (!kaydet($liste)) {
+    @unlink(__DIR__ . '/' . $dosya);
+    bitir(500, 'Liste kaydedilemedi. Klasör iznini kontrol edin.');
+}
+bitir(200, 'Eklendi: ' . $ad);

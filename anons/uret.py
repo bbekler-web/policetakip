@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""anonslar.json içindeki metinleri seslendirir (sesler/*.mp3) anonslar.js'i ve
-sesleri içinde taşıyan tek dosyalık anons.html'i yazar.
+"""anonslar.json içindeki metinleri seslendirip sesler/ klasörüne yazar.
 
 Kullanım: python3 uret.py [id ...]   (id verilmezse yalnızca eksik sesler üretilir)
 Gerekenler: ffmpeg ve Google Cloud Text-to-Speech erişimi (gerekirse GOOGLE_API_KEY).
@@ -40,23 +39,8 @@ def seslendir(metin, hedef):
                         "-filter_complex", FILTRE, "-map", "[o]", "-b:a", "128k", str(hedef)], check=True)
 
 
-liste = json.loads((KOK / "anonslar.json").read_text("utf-8"))
-for a in liste:
-    hedef = KOK / "sesler" / f"{a['id']}.mp3"
-    if a["id"] in sys.argv[1:] or (len(sys.argv) == 1 and not hedef.exists()):
+for a in json.loads((KOK / "anonslar.json").read_text("utf-8")):
+    hedef = KOK / a["dosya"]
+    if a.get("metin") and (a["id"] in sys.argv[1:] or (len(sys.argv) == 1 and not hedef.exists())):
         seslendir(a["metin"], hedef)
         print("üretildi:", hedef.name)
-    a["sure"] = round(float(subprocess.check_output(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(hedef)])))
-(KOK / "anonslar.js").write_text(
-    "// uret.py tarafından yazılır; anonslar.json'u düzenleyin.\nwindow.ANONSLAR = "
-    + json.dumps(liste, ensure_ascii=False, indent=1) + ";\n", "utf-8")
-
-for a in liste:
-    ses = (KOK / "sesler" / f"{a['id']}.mp3").read_bytes()
-    a["ses"] = "data:audio/mpeg;base64," + base64.b64encode(ses).decode()
-sayfa = (KOK / "index.html").read_text("utf-8")
-etiket = '<script src="anonslar.js?v=4"></script>'
-assert etiket in sayfa
-(KOK / "anons.html").write_text(sayfa.replace(
-    etiket, "<script>window.ANONSLAR = " + json.dumps(liste, ensure_ascii=False).replace("</", "<\\/") + ";</script>"), "utf-8")

@@ -31,8 +31,9 @@ button,summary{cursor:pointer}
 .anons.caliyor{border-color:var(--kirmizi);background:var(--acik);box-shadow:inset 0 0 0 1px var(--kirmizi)}
 .anons.caliyor i{background:var(--kirmizi)}
 .anons.caliyor i::before{width:14px;height:14px;margin:0;background:#fff;clip-path:none}
+.oge:has(.sil) .anons{padding-bottom:62px}
 .sil{position:absolute;right:12px;bottom:12px;min-height:38px;padding:4px 14px;background:var(--kart);border:1px solid var(--cizgi);border-radius:4px}
-.dugme,select,input[type=text]{min-height:44px;padding:8px 16px;border:1px solid #b9b9c0;border-radius:4px;background:var(--kart);color:var(--yazi)}
+.dugme,select,input[type=text],input[type=password]{min-height:44px;padding:8px 16px;border:1px solid #b9b9c0;border-radius:4px;background:var(--kart);color:var(--yazi)}
 form .dugme{background:var(--koyu);border-color:var(--koyu);color:#fff;font-weight:600}
 details{margin-top:32px;background:var(--kart);border:1px solid var(--cizgi);border-radius:6px}
 summary{padding:14px 16px;font-weight:600}
@@ -56,15 +57,17 @@ footer .en{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-
   <div id="saat"></div>
 </div></header>
 <main class="en">
-  <div id="liste"></div>
-  <details>
-    <summary>Kendi kaydını ekle</summary>
+  <h2>Anonslar</h2>
+  <div id="liste" class="izgara"></div>
+  <details id="yonet">
+    <summary>Anons ekle / sil</summary>
     <form id="ekle">
-      <label>Anons adı <input type="text" id="ad" required maxlength="60"></label>
-      <label>Ses dosyası <input type="file" id="dosya" accept="audio/*" required></label>
-      <button class="dugme">Ekle</button>
+      <label>Anons adı <input type="text" name="ad" id="ad" required maxlength="60"></label>
+      <label>Ses dosyası <input type="file" name="ses" id="dosya" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.opus,.webm" required></label>
+      <label>Şifre <input type="password" name="sifre" id="sifre" autocomplete="current-password" required></label>
+      <button class="dugme" id="gonder">Siteye ekle</button>
     </form>
-    <p class="not">Buradan eklenen kayıtlar yalnızca bu cihazdaki bu tarayıcıda saklanır.</p>
+    <p class="not">Eklenen anons siteye kaydedilir ve tüm cihazlarda görünür. Silmek için şifreyi yazıp anonsun üzerindeki Sil düğmesine basın.</p>
   </details>
 </main>
 <footer>
@@ -75,11 +78,10 @@ footer .en{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-
     <button id="durdur" class="dugme" disabled>Durdur</button>
   </div>
 </footer>
-<script src="anonslar.js?v=4"></script>
 <script>
 const $ = id => document.getElementById(id);
 const ses = new Audio();
-let aktif = null, kalan = 0, blobUrl = null, kendi = [];
+let aktif = null, kalan = 0, liste = [];
 
 function durdur(mesaj = 'Çalmak için bir anonsa basın.') {
   aktif = null;
@@ -89,24 +91,25 @@ function durdur(mesaj = 'Çalmak için bir anonsa basın.') {
   $('durdur').disabled = true;
   $('durum').textContent = mesaj;
 }
-function hata(ad) { durdur(`"${ad}" çalınamadı. Ses dosyasını kontrol edin.`); }
+function baslat(a) {
+  // Başka anonsa geçilince eski play() iptal olur; bu bir hata değildir.
+  ses.play().catch(() => { if (aktif === a.id) durdur(`"${a.ad}" çalınamadı. Ses dosyasını kontrol edin.`); });
+}
 function cal(a, dugme) {
-  const ayni = aktif === a;
+  const ayni = aktif === a.id;
   durdur();
   if (ayni) return;
-  aktif = a;
+  aktif = a.id;
   kalan = Number($('tekrar').value) - 1;
-  if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null; }
-  ses.src = a.dosya ? (blobUrl = URL.createObjectURL(a.dosya)) : a.ses || `sesler/${a.id}.mp3`;
+  ses.src = a.dosya;
   dugme.classList.add('caliyor');
   $('durdur').disabled = false;
   $('durum').textContent = `Çalıyor: ${a.ad}`;
-  // Başka anonsa geçilince eski play() iptal olur; bu bir hata değildir.
-  ses.play().catch(() => { if (aktif === a) hata(a.ad); });
+  baslat(a);
 }
 ses.onended = () => {
-  if (!aktif) return;
-  if (kalan-- > 0) { const a = aktif; ses.currentTime = 0; ses.play().catch(() => { if (aktif === a) hata(a.ad); }); }
+  const a = liste.find(x => x.id === aktif);
+  if (a && kalan-- > 0) { ses.currentTime = 0; baslat(a); }
   else durdur();
 };
 ses.ontimeupdate = () => {
@@ -114,70 +117,79 @@ ses.ontimeupdate = () => {
 };
 $('durdur').onclick = () => durdur();
 
+function yap(etiket, metin, sinif = '') {
+  const e = document.createElement(etiket);
+  e.textContent = metin; e.className = sinif;
+  return e;
+}
 function ciz() {
-  const gruplar = new Map();
-  for (const a of [...window.ANONSLAR, ...kendi]) {
-    const g = a.dosya ? 'Kendi kayıtlarım' : a.grup;
-    if (!gruplar.has(g)) gruplar.set(g, []);
-    gruplar.get(g).push(a);
-  }
-  $('liste').replaceChildren(...[...gruplar].map(([g, liste]) => {
-    const bolum = document.createElement('section'), h = document.createElement('h2'), iz = document.createElement('div');
-    h.textContent = g; iz.className = 'izgara';
-    for (const a of liste) {
-      const oge = document.createElement('div'), d = document.createElement('button'), b = document.createElement('b');
-      oge.className = 'oge'; d.className = 'anons'; b.textContent = a.ad; d.append(document.createElement('i'), b);
-      if (a.sure) { const t = document.createElement('time'); t.textContent = `${a.sure} sn`; d.append(t); }
-      if (a.metin) { const s = document.createElement('span'); s.textContent = a.metin; d.append(s); }
-      if (aktif === a) d.classList.add('caliyor');
-      d.onclick = () => cal(a, d);
-      oge.append(d);
-      if (a.dosya) {
-        const s = document.createElement('button');
-        s.className = 'sil'; s.textContent = 'Sil'; s.setAttribute('aria-label', `${a.ad} kaydını sil`);
-        s.onclick = async () => {
-          if (!confirm(`"${a.ad}" silinsin mi?`)) return;
-          try { await islem('readwrite', d => d.delete(a.no)); } catch { $('durum').textContent = 'Kayıt silinemedi.'; return; }
-          if (aktif === a) durdur();
-          kendi = kendi.filter(x => x !== a); ciz();
-        };
-        oge.append(s);
-      }
-      iz.append(oge);
+  $('liste').replaceChildren(...liste.map(a => {
+    const oge = yap('div', '', 'oge'), d = yap('button', '', 'anons'), sure = yap('time', '');
+    d.append(yap('i', ''), yap('b', a.ad), sure);
+    if (a.metin) d.append(yap('span', a.metin));
+    if (aktif === a.id) d.classList.add('caliyor');
+    d.onclick = () => cal(a, d);
+    const bilgi = new Audio();
+    bilgi.preload = 'metadata';
+    bilgi.onloadedmetadata = () => { if (isFinite(bilgi.duration)) sure.textContent = `${Math.round(bilgi.duration)} sn`; };
+    bilgi.src = a.dosya;
+    oge.append(d);
+    if ($('yonet').open) {
+      const s = yap('button', 'Sil', 'sil');
+      s.setAttribute('aria-label', `${a.ad} anonsunu sil`);
+      s.onclick = () => sil(a);
+      oge.append(s);
     }
-    bolum.append(h, iz);
-    return bolum;
+    return oge;
   }));
 }
-
-const db = new Promise((tamam, ret) => {
-  const r = indexedDB.open('anons', 1);
-  r.onupgradeneeded = () => r.result.createObjectStore('kayit', { keyPath: 'no', autoIncrement: true });
-  r.onsuccess = () => tamam(r.result);
-  r.onerror = () => ret(r.error);
-});
-async function islem(mod, f) {
-  const t = (await db).transaction('kayit', mod), r = f(t.objectStore('kayit'));
-  return new Promise((tamam, ret) => { t.oncomplete = () => tamam(r.result); t.onabort = t.onerror = () => ret(t.error); });
+async function yukle() {
+  try {
+    const y = await fetch('anonslar.json', { cache: 'no-store' });
+    if (!y.ok) throw 0;
+    liste = await y.json();
+    ciz();
+  } catch { $('durum').textContent = 'Anons listesi yüklenemedi. Sayfayı site adresinden açın.'; }
+}
+async function gonder(veri) {
+  let y, c;
+  try { y = await fetch('api.php', { method: 'POST', body: veri }); c = await y.json(); }
+  catch { throw new Error('İşlem yapılamadı. Bağlantıyı ve sunucuda PHP olduğunu kontrol edin.'); }
+  if (!y.ok) throw new Error(c.mesaj);
+  return c.mesaj;
+}
+async function sil(a) {
+  if (!$('sifre').value) { $('durum').textContent = 'Silmek için önce şifreyi yazın.'; $('sifre').focus(); return; }
+  if (!confirm(`"${a.ad}" siteden silinsin mi?`)) return;
+  const v = new FormData();
+  v.set('islem', 'sil'); v.set('id', a.id); v.set('sifre', $('sifre').value);
+  try {
+    const m = await gonder(v);
+    if (aktif === a.id) durdur();
+    await yukle(); $('durum').textContent = m;
+  } catch (h) { $('durum').textContent = h.message; }
 }
 $('ekle').onsubmit = async e => {
   e.preventDefault();
-  const form = e.target, k = { ad: $('ad').value.trim(), dosya: $('dosya').files[0] };
-  if (!k.ad) return;
+  const v = new FormData(e.target);
+  v.set('islem', 'ekle');
+  $('gonder').disabled = true;
+  $('durum').textContent = 'Yükleniyor…';
   try {
-    k.no = await islem('readwrite', d => d.add(k));
-    kendi.push(k); ciz(); form.reset();
-    $('durum').textContent = `Eklendi: ${k.ad}`;
-  } catch { $('durum').textContent = 'Kayıt saklanamadı. Tarayıcı izin vermiyor veya yer yok.'; }
+    const m = await gonder(v);
+    $('ad').value = $('dosya').value = '';
+    await yukle(); $('durum').textContent = m;
+  } catch (h) { $('durum').textContent = h.message; }
+  $('gonder').disabled = false;
 };
+$('yonet').ontoggle = ciz;
+
 function saat() {
-  const t = new Date(), b = document.createElement('b');
-  b.textContent = t.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+  const t = new Date(), b = yap('b', t.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }));
   $('saat').replaceChildren(b, t.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' }));
 }
 saat(); setInterval(saat, 1000);
-ciz();
-islem('readonly', d => d.getAll()).then(k => { kendi = k; ciz(); }).catch(() => {});
+yukle();
 </script>
 </body>
 </html>

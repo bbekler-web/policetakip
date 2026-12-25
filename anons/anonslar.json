@@ -1,4 +1,14 @@
 [
- {"id":"kampanya","ad":"2. ürüne %50 indirim","grup":"Kampanya","metin":"İkinci ürüne yüzde elli indirim. Kampanya tüm ürünlerde geçerlidir."},
- {"id":"kampanya-sartlari","ad":"Kampanya şartları","grup":"Kampanya","metin":"Kampanya şartları. Mağazamızdaki istediğiniz herhangi iki üründe geçerlidir. Kampanya, fiyatı düşük olan ürün üzerinden uygulanır. Stoklarla sınırlıdır."}
+    {
+        "id": "kampanya",
+        "ad": "2. ürüne %50 indirim",
+        "metin": "İkinci ürüne yüzde elli indirim. Kampanya tüm ürünlerde geçerlidir.",
+        "dosya": "sesler/kampanya.mp3"
+    },
+    {
+        "id": "kampanya-sartlari",
+        "ad": "Kampanya şartları",
+        "metin": "Kampanya şartları. Mağazamızdaki istediğiniz herhangi iki üründe geçerlidir. Kampanya, fiyatı düşük olan ürün üzerinden uygulanır. Stoklarla sınırlıdır.",
+        "dosya": "sesler/kampanya-sartlari.mp3"
+    }
 ]

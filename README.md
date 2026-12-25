@@ -3,7 +3,10 @@ police takip yazılım
 
 ## Mağaza anons sayfası (`anons/`)
 
-`anons/index.html` açılır, anons adına basınca ses çalar. Yayınlamak için yalnızca `anons/anons.html` dosyasını yükleyin; sesler içindedir.
+Anons adına basınca ses çalar. PHP destekli bir sunucu gerekir.
 
-- Hazır bir sesi kendi kaydınızla değiştirmek: `anons/sesler/` içindeki mp3'ün üzerine aynı adla yazıp `python3 anons/uret.py` çalıştırın.
-- Metin değiştirmek veya anons eklemek: `anons/anonslar.json` dosyasını düzenleyip `python3 anons/uret.py <id>` çalıştırın.
+1. `anons/` klasörünün içine `sifre.php` oluşturun: `<?php return 'şifreniz';` (depoya eklenmez).
+2. `anons/` klasörünü `sesler/` ile birlikte siteye yükleyin. Klasör ve `sesler/` PHP tarafından yazılabilir olmalı.
+3. Sayfadaki "Anons ekle / sil" bölümünden yeni anonsları ekleyin. Ses `sesler/` klasörüne, adı `anonslar.json` dosyasına yazılır.
+
+Siteyi sonradan güncellerken `anonslar.json` ve `sesler/` üzerine yazmayın; siteden eklenen anonslar oradadır.
