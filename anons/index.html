@@ -32,6 +32,10 @@ button,summary{cursor:pointer}
 .anons.caliyor i{background:var(--kirmizi)}
 .anons.caliyor i::before{width:14px;height:14px;margin:0;background:#fff;clip-path:none}
 .oge:has(.sil) .anons{padding-bottom:62px}
+.sonraki{display:none;position:absolute;left:12px;right:80px;bottom:12px;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--kirmizi)}
+.planli .sonraki{display:flex}
+.planli .anons{padding-bottom:62px}
+.sonraki button{min-height:38px;padding:4px 12px;background:var(--kart);color:var(--yazi);border:1px solid var(--cizgi);border-radius:4px}
 .sil{position:absolute;right:12px;bottom:12px;min-height:38px;padding:4px 14px;background:var(--kart);border:1px solid var(--cizgi);border-radius:4px}
 .dugme,select,input[type=text],input[type=password]{min-height:44px;padding:8px 16px;border:1px solid #b9b9c0;border-radius:4px;background:var(--kart);color:var(--yazi)}
 form .dugme{background:var(--koyu);border-color:var(--koyu);color:#fff;font-weight:600}
@@ -74,7 +78,8 @@ footer .en{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-
   <div id="ilerleme"></div>
   <div class="en">
     <div id="durum" role="status">Çalmak için bir anonsa basın.</div>
-    <label>Tekrar <select id="tekrar"><option value="1">1 kez</option><option value="2">2 kez</option><option value="3">3 kez</option></select></label>
+    <label>Otomatik tekrar <select id="ara"><option value="0">Kapalı</option><option value="5">5 dakikada bir</option><option value="10">10 dakikada bir</option><option value="15" selected>15 dakikada bir</option><option value="30">30 dakikada bir</option><option value="60">Saatte bir</option></select></label>
+    <label>Her seferinde <select id="tekrar"><option value="1">1 kez</option><option value="2">2 kez</option><option value="3">3 kez</option></select></label>
     <button id="durdur" class="dugme" disabled>Durdur</button>
   </div>
 </footer>
@@ -82,30 +87,81 @@ footer .en{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-
 const $ = id => document.getElementById(id);
 const ses = new Audio();
 let aktif = null, kalan = 0, liste = [];
+const plan = new Map(); // anons id -> son (planlanan) çalma zamanı; sonraki = son + aralık
 
-function durdur(mesaj = 'Çalmak için bir anonsa basın.') {
+const aralik = () => Number($('ara').value) * 60000;
+const saatYaz = ms => new Date(ms).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+
+function guncelle() {
+  document.querySelectorAll('.oge').forEach(o => {
+    const id = o.dataset.id;
+    o.firstChild.classList.toggle('caliyor', aktif === id);
+    o.classList.toggle('planli', plan.has(id));
+    if (plan.has(id)) o.querySelector('.sonraki span').textContent = `Sonraki: ${saatYaz(plan.get(id) + aralik())}`;
+  });
+  $('durdur').disabled = !aktif && !plan.size;
+  $('durdur').textContent = plan.size ? 'Tümünü durdur' : 'Durdur';
+  uyanikTut();
+}
+function bekleme() {
+  const [id, son] = [...plan].sort((x, y) => x[1] - y[1])[0] || [];
+  const a = liste.find(x => x.id === id);
+  return a ? `Sıradaki: ${a.ad}, ${saatYaz(son + aralik())}` : 'Çalmak için bir anonsa basın.';
+}
+function durdur(mesaj = bekleme()) {
   aktif = null;
   ses.pause();
-  document.querySelectorAll('.caliyor').forEach(b => b.classList.remove('caliyor'));
   $('ilerleme').style.transform = '';
-  $('durdur').disabled = true;
   $('durum').textContent = mesaj;
+  guncelle();
 }
+function planiKaldir(id) {
+  plan.delete(id);
+  if (aktif) guncelle(); else durdur();
+}
+// Otomatik tekrar sürerken ekranın kapanıp bilgisayarın uyumasını engeller (yalnızca https).
+let uyanik = null;
+async function uyanikTut() {
+  if (!navigator.wakeLock) return;
+  if (!plan.size) { if (uyanik) uyanik.release(); uyanik = null; return; }
+  if (document.hidden || (uyanik && !uyanik.released)) return;
+  try { uyanik = await navigator.wakeLock.request('screen'); if (!plan.size) uyanikTut(); } catch {}
+}
+document.addEventListener('visibilitychange', uyanikTut);
+
+function kontrol() {
+  const ara = aralik(), simdi = Date.now();
+  if (!ara || aktif) return; // çalan varsa bitmesi beklenir
+  for (const [id, son] of [...plan].sort((x, y) => x[1] - y[1])) {
+    if (son + ara > simdi) return;
+    const a = liste.find(x => x.id === id);
+    if (!a) { plan.delete(id); continue; }
+    plan.set(id, son + Math.floor((simdi - son) / ara) * ara);
+    // Bilgisayar uykudayken kaçan anons geç çalınmaz, bir sonraki saat beklenir.
+    if (simdi - plan.get(id) < 3 * 60000) return cal(a);
+    durdur();
+  }
+}
+// Tarayıcı arka plandaki sekmede zamanlayıcıları yavaşlatır; worker bundan etkilenmez.
+new Worker(URL.createObjectURL(new Blob(['setInterval(() => postMessage(0), 1000)']))).onmessage = kontrol;
+
 function baslat(a) {
   // Başka anonsa geçilince eski play() iptal olur; bu bir hata değildir.
   ses.play().catch(() => { if (aktif === a.id) durdur(`"${a.ad}" çalınamadı. Ses dosyasını kontrol edin.`); });
 }
-function cal(a, dugme) {
-  const ayni = aktif === a.id;
-  durdur();
-  if (ayni) return;
+function cal(a) {
   aktif = a.id;
   kalan = Number($('tekrar').value) - 1;
   ses.src = a.dosya;
-  dugme.classList.add('caliyor');
-  $('durdur').disabled = false;
+  $('ilerleme').style.transform = '';
   $('durum').textContent = `Çalıyor: ${a.ad}`;
+  guncelle();
   baslat(a);
+}
+function bas(a) {
+  if (aktif === a.id) { plan.delete(a.id); durdur(); return; }
+  if (aralik()) plan.set(a.id, Date.now());
+  cal(a);
 }
 ses.onended = () => {
   const a = liste.find(x => x.id === aktif);
@@ -115,7 +171,13 @@ ses.onended = () => {
 ses.ontimeupdate = () => {
   if (aktif && ses.duration) $('ilerleme').style.transform = `scaleX(${ses.currentTime / ses.duration})`;
 };
-$('durdur').onclick = () => durdur();
+$('durdur').onclick = () => { plan.clear(); durdur(); };
+$('ara').onchange = () => {
+  const ara = aralik(), simdi = Date.now();
+  if (!ara) plan.clear();
+  else plan.forEach((son, id) => plan.set(id, son + Math.floor((simdi - son) / ara) * ara));
+  if (aktif) guncelle(); else durdur();
+};
 
 function yap(etiket, metin, sinif = '') {
   const e = document.createElement(etiket);
@@ -127,13 +189,17 @@ function ciz() {
     const oge = yap('div', '', 'oge'), d = yap('button', '', 'anons'), sure = yap('time', '');
     d.append(yap('i', ''), yap('b', a.ad), sure);
     if (a.metin) d.append(yap('span', a.metin));
-    if (aktif === a.id) d.classList.add('caliyor');
-    d.onclick = () => cal(a, d);
+    d.onclick = () => bas(a);
+    oge.dataset.id = a.id;
     const bilgi = new Audio();
     bilgi.preload = 'metadata';
     bilgi.onloadedmetadata = () => { if (isFinite(bilgi.duration)) sure.textContent = `${Math.round(bilgi.duration)} sn`; };
     bilgi.src = a.dosya;
-    oge.append(d);
+    const sonraki = yap('div', '', 'sonraki'), kapat = yap('button', 'Tekrarı kapat');
+    kapat.setAttribute('aria-label', `${a.ad} tekrarını kapat`);
+    kapat.onclick = () => planiKaldir(a.id);
+    sonraki.append(yap('span', ''), kapat);
+    oge.append(d, sonraki);
     if ($('yonet').open) {
       const s = yap('button', 'Sil', 'sil');
       s.setAttribute('aria-label', `${a.ad} anonsunu sil`);
@@ -142,6 +208,7 @@ function ciz() {
     }
     return oge;
   }));
+  guncelle();
 }
 async function yukle() {
   try {
@@ -165,6 +232,7 @@ async function sil(a) {
   v.set('islem', 'sil'); v.set('id', a.id); v.set('sifre', $('sifre').value);
   try {
     const m = await gonder(v);
+    plan.delete(a.id);
     if (aktif === a.id) durdur();
     await yukle(); $('durum').textContent = m;
   } catch (h) { $('durum').textContent = h.message; }
