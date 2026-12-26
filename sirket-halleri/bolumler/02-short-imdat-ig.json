@@ -1,0 +1,170 @@
+{
+ "no": 2,
+ "dikey": true,
+ "hizli": true,
+ "baslik": [
+  "5 DAKİKALIK TOPLANTI",
+  "9. SAATİNDE!"
+ ],
+ "soru": "BU TOPLANTIYI|KİM İSTEDİ?",
+ "cagri": "TAKİP ET, DEVAMI VAR!",
+ "sonKadro": [
+  [
+   "selin",
+   "parmak"
+  ],
+  [
+   "burak",
+   "panik"
+  ]
+ ],
+ "sonraki": "",
+ "beats": [
+  {
+   "say": "burak",
+   "text": "İmdat! Kimse yok mu!",
+   "cam": "burak@1.7",
+   "muzik": "gerilim",
+   "tiz": 1.05,
+   "ara": 0.15,
+   "set": {
+    "selin": {
+     "on": true,
+     "x": 260,
+     "poz": "ciddi",
+     "look": "burak",
+     "snap": true
+    },
+    "rifat": {
+     "on": true,
+     "x": 570,
+     "poz": "notr",
+     "look": "down",
+     "snap": true
+    },
+    "nermin": {
+     "on": true,
+     "x": 1190,
+     "poz": "notr",
+     "look": "down",
+     "snap": true
+    },
+    "burak": {
+     "on": true,
+     "x": 1470,
+     "poz": "panik",
+     "look": "right",
+     "ek": [
+      "ter"
+     ],
+     "titre": true,
+     "snap": true
+    }
+   },
+   "es": 0.25,
+   "oda": {
+    "saat": 23,
+    "karanlik": 0.42,
+    "mum": 26,
+    "yanik": 1,
+    "tabela": 0,
+    "tabak": "yarim",
+    "grafik": "yok"
+   },
+   "dal": 0.78,
+   "efekt": [
+    [
+     "guum",
+     0.18
+    ],
+    [
+     "guum",
+     0.8
+    ]
+   ],
+   "shake": 5
+  },
+  {
+   "say": "nermin",
+   "text": "Kişi başı yarım kurabiye kaldı.",
+   "cam": {
+    "x": 1120,
+    "y": 560,
+    "z": 1.3
+   },
+   "ara": 0.2,
+   "set": {
+    "nermin": {
+     "look": "down"
+    },
+    "burak": {
+     "titre": false
+    }
+   },
+   "altY": 1250
+  },
+  {
+   "say": "rifat",
+   "text": "Dokuz saat oldu.",
+   "cam": "rifat@1.45",
+   "ara": 0.2,
+   "set": {
+    "rifat": {
+     "look": "cam"
+    }
+   }
+  },
+  {
+   "say": "burak",
+   "text": "Bu beş dakikalık toplantıydı!",
+   "cam": "burak@1.7",
+   "tiz": 1.08,
+   "shake": 5,
+   "ara": 0.15,
+   "set": {
+    "burak": {
+     "poz": "saskin",
+     "look": "cam"
+    }
+   }
+  },
+  {
+   "say": "selin",
+   "text": "Evet Burak. Beş dakikalıktı.",
+   "cam": "selin@1.55",
+   "muzik": "yok",
+   "push": 0.12,
+   "ara": 1.0,
+   "efekt": [
+    [
+     "boing",
+     2.3
+    ]
+   ],
+   "set": {
+    "selin": {
+     "poz": "ciddi",
+     "look": "burak"
+    }
+   },
+   "es": 0.3
+  },
+  {
+   "card": "son",
+   "bekle": 1.6,
+   "muzik": "yok",
+   "efekt": [
+    [
+     "supriz",
+     0
+    ],
+    [
+     "vuus",
+     0
+    ]
+   ]
+  }
+ ],
+ "tam": true,
+ "mekan": "toplanti"
+}

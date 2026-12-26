@@ -46,21 +46,17 @@ kur('01', 'nokta', ['PATRON', '"TAMAM." YAZDI'], 'BURAK|KOVULDU MU?', 'CEVABI 1.
     ("Kemal'e de nokta koymuştu.", dict(ara=.4, cam='nermin@1.5')),
     (1, dict(cam='burak+nermin', bekle=.9)),
     (1, dict(bekle=2.6))], tam=True)
-kur('02', 'imdat', ['5 DAKİKALIK TOPLANTI', '9. SAATİNDE'], 'BU TOPLANTIYI|KİM İSTEDİ?', 'HER SALI YENİ BÖLÜM', [['selin', 'parmak'], ['burak', 'panik']], [
-    ('İmdat! Kimse yok mu!', dict(odaEk=dict(karanlik=.62), omuz=True, ara=.15, efekt=[['guum', .18], ['guum', .8]], shake=5, muzik='gerilim')),
-    ('Kişi başı yarım kurabiye kaldı.', dict(ara=.2)),
-    ('Dokuz saat oldu.', dict(ara=.2)),
-    ('Bu beş dakikalık toplantıydı!', dict(ara=.15)),
-    ('Evet Burak. Beş dakikalıktı.', dict(ara=1.0))])
+kur('02', 'imdat', ['5 DAKİKALIK TOPLANTI', '9. SAATİNDE!'], 'BU TOPLANTIYI|KİM İSTEDİ?', 'HER SALI YENİ BÖLÜM', [['selin', 'parmak'], ['burak', 'panik']], [
+    ('İmdat! Kimse yok mu!', dict(odaEk=dict(karanlik=.42), cam='burak@1.7', dal=.78, ara=.15, efekt=[['guum', .18], ['guum', .8]], shake=5, muzik='gerilim')),
+    ('Kişi başı yarım kurabiye kaldı.', dict(cam=c(1120, 560, 1.3), altY=1250, ara=.2)),
+    ('Dokuz saat oldu.', dict(cam='rifat@1.45', ara=.2)),
+    ('Bu beş dakikalık toplantıydı!', dict(cam='burak@1.7', ara=.15)),
+    ('Evet Burak. Beş dakikalıktı.', dict(cam='selin@1.55', ara=1.0))], tam=True)
 kur('02', 'grafik', ['PATRONA SATIŞLARI', 'ANLATIRKEN...'], 'BU TOPLANTI|9 SAAT SÜRDÜ', 'DEVAMI 2. BÖLÜMDE', [['rifat', 'gozluk'], ['burak', 'panik']], [
-    ('O zaman tanışalım! Herkes kendini anlatsın.', dict(ara=.1, muzik='fon', simit=[[0, 725, 772, 'masa', .72]])),
-    ('Nermin Hanım, altı yıldır birlikte çalışıyoruz.', dict(ara=.15)),
-    ('Olsun. Sen hangi bölümdeydin evladım?', dict(ara=.25)),
-    (1, dict(bekle=.6)),
-    ('Satış efendim! Satışlar uçuyor!', dict(ara=.2)),
-    ('Grafik ters.', dict(ara=.2)),
-    (1, dict(bekle=1.7)),
-    ('Ters kalsın.', dict(ara=.9))])
+    ('Satış efendim! Satışlar uçuyor!', dict(cam='burak@1.5', dal=.8, altY=465, ara=.25, muzik='fon', efekt=[['vuus', 0]], simit=[[0, 725, 772, 'masa', .72]])),
+    ('Grafik ters.', dict(cam='selin@1.6', ara=.25)),
+    (1, dict(cam='burak@1.5', bekle=1.7)),
+    ('Ters kalsın.', dict(cam='rifat@1.6', ara=1.0))], tam=True)
 # yayındaki iki Shorts'un tam ekran hali (Instagram / TikTok için)
 _mesaj = [dict(k='Nermin Hanım', s=['Günaydın mesai arkadaşlarım']), dict(k='Burak', s=['Patron zam sözünü yine', 'unuttu şimdi buraya'], gizli=True)]
 kur('01', 'grup-tam', ['PATRONU ÇEKİŞTİRDİ', 'YANLIŞ GRUPTA!'], 'PATRON|NE YAZDI?', 'CEVABI 1. BÖLÜMDE', [['rifat', 'gozluk'], ['burak', 'panik']], [
@@ -83,3 +79,4 @@ def instagram(ad):
     J = json.loads((K / f'{ad}.json').read_text()); J['cagri'] = 'TAKİP ET, DEVAMI VAR!'
     (K / f'{ad}-ig.json').write_text(json.dumps(J, ensure_ascii=False, indent=1))
 instagram('01-short-nokta')
+instagram('02-short-imdat'); instagram('02-short-grafik')

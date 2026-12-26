@@ -1,0 +1,163 @@
+{
+ "no": 2,
+ "dikey": true,
+ "hizli": true,
+ "baslik": [
+  "PATRONA SATIŞLARI",
+  "ANLATIRKEN..."
+ ],
+ "soru": "BU TOPLANTI|9 SAAT SÜRDÜ",
+ "cagri": "TAKİP ET, DEVAMI VAR!",
+ "sonKadro": [
+  [
+   "rifat",
+   "gozluk"
+  ],
+  [
+   "burak",
+   "panik"
+  ]
+ ],
+ "sonraki": "",
+ "beats": [
+  {
+   "say": "burak",
+   "text": "Satış efendim! Satışlar uçuyor!",
+   "cam": "burak@1.5",
+   "tiz": 1.05,
+   "to": "rifat",
+   "ara": 0.25,
+   "set": {
+    "selin": {
+     "on": true,
+     "x": 260,
+     "poz": "ciddi",
+     "look": null,
+     "rot": 0,
+     "snap": true
+    },
+    "rifat": {
+     "on": true,
+     "x": 570,
+     "poz": "notr",
+     "look": null,
+     "snap": true
+    },
+    "nermin": {
+     "on": true,
+     "x": 1190,
+     "poz": "notr",
+     "look": null,
+     "snap": true
+    },
+    "burak": {
+     "on": true,
+     "x": 880,
+     "poz": "saskin",
+     "look": null,
+     "ek": [
+      "ter"
+     ],
+     "titre": false,
+     "rot": 0,
+     "snap": true
+    }
+   },
+   "es": 0.25,
+   "oda": {
+    "saat": 14,
+    "karanlik": 0,
+    "mum": 0,
+    "yanik": 0,
+    "tabela": 0,
+    "tabak": 6,
+    "grafik": "el",
+    "yuzu": -1
+   },
+   "dal": 0.8,
+   "altY": 465,
+   "muzik": "fon",
+   "efekt": [
+    [
+     "vuus",
+     0
+    ]
+   ],
+   "simit": [
+    [
+     0,
+     725,
+     772,
+     "masa",
+     0.72
+    ]
+   ]
+  },
+  {
+   "say": "selin",
+   "text": "Grafik ters.",
+   "cam": "selin@1.6",
+   "to": "burak",
+   "ara": 0.25
+  },
+  {
+   "bekle": 1.7,
+   "cam": "burak@1.5",
+   "cevir": true,
+   "muzik": "yok",
+   "efekt": [
+    [
+     "vuus",
+     0.1
+    ],
+    [
+     "dusus",
+     0.6
+    ],
+    [
+     "guum",
+     1.15
+    ]
+   ],
+   "oda": {
+    "yuzu": 1
+   },
+   "set": {
+    "burak": {
+     "poz": "sok",
+     "look": "down"
+    }
+   }
+  },
+  {
+   "say": "rifat",
+   "text": "Ters kalsın.",
+   "cam": "rifat@1.6",
+   "to": "burak",
+   "ara": 1.0,
+   "efekt": [
+    [
+     "boing",
+     1.2
+    ]
+   ]
+  },
+  {
+   "card": "son",
+   "bekle": 1.6,
+   "muzik": "yok",
+   "efekt": [
+    [
+     "supriz",
+     0
+    ],
+    [
+     "vuus",
+     0
+    ]
+   ]
+  }
+ ],
+ "tam": true,
+ "mekan": "toplanti"
+}

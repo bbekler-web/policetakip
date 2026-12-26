@@ -21,16 +21,18 @@
  "sonraki": "",
  "beats": [
   {
-   "say": "nermin",
-   "text": "O zaman tanışalım! Herkes kendini anlatsın.",
-   "cam": "nermin",
-   "ara": 0.1,
+   "say": "burak",
+   "text": "Satış efendim! Satışlar uçuyor!",
+   "cam": "burak@1.5",
+   "tiz": 1.05,
+   "to": "rifat",
+   "ara": 0.25,
    "set": {
     "selin": {
      "on": true,
      "x": 260,
      "poz": "ciddi",
-     "look": "nermin",
+     "look": null,
      "rot": 0,
      "snap": true
     },
@@ -38,13 +40,13 @@
      "on": true,
      "x": 570,
      "poz": "notr",
-     "look": "cam",
+     "look": null,
      "snap": true
     },
     "nermin": {
      "on": true,
      "x": 1190,
-     "poz": "parmak",
+     "poz": "notr",
      "look": null,
      "snap": true
     },
@@ -52,14 +54,16 @@
      "on": true,
      "x": 880,
      "poz": "saskin",
-     "look": "nermin",
-     "ek": null,
+     "look": null,
+     "ek": [
+      "ter"
+     ],
      "titre": false,
      "rot": 0,
-     "yon": 1,
      "snap": true
     }
    },
+   "es": 0.25,
    "oda": {
     "saat": 14,
     "karanlik": 0,
@@ -67,9 +71,18 @@
     "yanik": 0,
     "tabela": 0,
     "tabak": 6,
-    "grafik": "duvar"
+    "grafik": "el",
+    "yuzu": -1
    },
+   "dal": 0.8,
+   "altY": 465,
    "muzik": "fon",
+   "efekt": [
+    [
+     "vuus",
+     0
+    ]
+   ],
    "simit": [
     [
      0,
@@ -82,85 +95,14 @@
   },
   {
    "say": "selin",
-   "text": "Nermin Hanım, altı yıldır birlikte çalışıyoruz.",
-   "cam": "selin",
-   "to": "nermin",
-   "ara": 0.15,
-   "set": {
-    "selin": {
-     "look": null
-    }
-   }
-  },
-  {
-   "say": "rifat",
-   "text": "Olsun. Sen hangi bölümdeydin evladım?",
-   "cam": "rifat+burak",
-   "to": "burak",
-   "ara": 0.25,
-   "set": {
-    "rifat": {
-     "look": null
-    },
-    "burak": {
-     "look": null,
-     "poz": "sok",
-     "yon": -1
-    },
-    "nermin": {
-     "poz": "notr"
-    }
-   },
-   "es": 0.35
-  },
-  {
-   "bekle": 0.6,
-   "cam": "burak@1.5",
-   "hiz": true,
-   "efekt": [
-    [
-     "kayma",
-     0
-    ]
-   ],
-   "oda": {
-    "grafik": "el",
-    "yuzu": -1
-   },
-   "set": {
-    "burak": {
-     "poz": "saskin",
-     "ek": [
-      "ter"
-     ],
-     "look": "cam"
-    }
-   }
-  },
-  {
-   "say": "burak",
-   "text": "Satış efendim! Satışlar uçuyor!",
-   "cam": "burak@1.65",
-   "tiz": 1.05,
-   "to": "rifat",
-   "ara": 0.2,
-   "set": {
-    "burak": {
-     "look": null
-    }
-   },
-   "es": 0.25
-  },
-  {
-   "say": "selin",
    "text": "Grafik ters.",
-   "cam": "selin@1.8",
+   "cam": "selin@1.6",
    "to": "burak",
-   "ara": 0.2
+   "ara": 0.25
   },
   {
    "bekle": 1.7,
-   "cam": "burak@1.65",
+   "cam": "burak@1.5",
    "cevir": true,
    "muzik": "yok",
    "efekt": [
@@ -190,9 +132,9 @@
   {
    "say": "rifat",
    "text": "Ters kalsın.",
-   "cam": "rifat@1.9",
+   "cam": "rifat@1.6",
    "to": "burak",
-   "ara": 0.9,
+   "ara": 1.0,
    "efekt": [
     [
      "boing",
@@ -216,5 +158,6 @@
    ]
   }
  ],
+ "tam": true,
  "mekan": "toplanti"
 }

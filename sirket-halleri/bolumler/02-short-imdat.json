@@ -4,7 +4,7 @@
  "hizli": true,
  "baslik": [
   "5 DAKİKALIK TOPLANTI",
-  "9. SAATİNDE"
+  "9. SAATİNDE!"
  ],
  "soru": "BU TOPLANTIYI|KİM İSTEDİ?",
  "cagri": "HER SALI YENİ BÖLÜM",
@@ -23,11 +23,7 @@
   {
    "say": "burak",
    "text": "İmdat! Kimse yok mu!",
-   "cam": {
-    "x": 1470,
-    "y": 530,
-    "z": 1.6
-   },
+   "cam": "burak@1.7",
    "muzik": "gerilim",
    "tiz": 1.05,
    "ara": 0.15,
@@ -68,14 +64,14 @@
    "es": 0.25,
    "oda": {
     "saat": 23,
-    "karanlik": 0.62,
+    "karanlik": 0.42,
     "mum": 26,
     "yanik": 1,
     "tabela": 0,
     "tabak": "yarim",
     "grafik": "yok"
    },
-   "omuz": true,
+   "dal": 0.78,
    "efekt": [
     [
      "guum",
@@ -92,9 +88,9 @@
    "say": "nermin",
    "text": "Kişi başı yarım kurabiye kaldı.",
    "cam": {
-    "x": 1110,
-    "y": 610,
-    "z": 1.75
+    "x": 1120,
+    "y": 560,
+    "z": 1.3
    },
    "ara": 0.2,
    "set": {
@@ -104,12 +100,13 @@
     "burak": {
      "titre": false
     }
-   }
+   },
+   "altY": 1250
   },
   {
    "say": "rifat",
    "text": "Dokuz saat oldu.",
-   "cam": "rifat@1.8",
+   "cam": "rifat@1.45",
    "ara": 0.2,
    "set": {
     "rifat": {
@@ -120,7 +117,7 @@
   {
    "say": "burak",
    "text": "Bu beş dakikalık toplantıydı!",
-   "cam": "burak@1.9",
+   "cam": "burak@1.7",
    "tiz": 1.08,
    "shake": 5,
    "ara": 0.15,
@@ -134,7 +131,7 @@
   {
    "say": "selin",
    "text": "Evet Burak. Beş dakikalıktı.",
-   "cam": "selin@2",
+   "cam": "selin@1.55",
    "muzik": "yok",
    "push": 0.12,
    "ara": 1.0,
@@ -168,5 +165,6 @@
    ]
   }
  ],
+ "tam": true,
  "mekan": "toplanti"
 }

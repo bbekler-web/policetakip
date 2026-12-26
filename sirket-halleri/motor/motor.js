@@ -173,7 +173,7 @@ function altyazi(c,b,t,TL={}){
   if(!b.say||!b.env)return;const u=(t-b.t-b.pre)/(b.env.length/25);if(u<0||u>1.02)return;
   const P=[];for(const w of b.text.split(' ')){const l=P.at(-1);if(l&&(l+' '+w).length<=17&&!/[.!?]$/.test(l))P[P.length-1]+=' '+w;else P.push(w)}
   const n=P.reduce((a,p)=>a+p.length+3,0);let a=0,i=0;for(;i<P.length-1;i++){if(a+P[i].length+3>u*n)break;a+=P[i].length+3}
-  const p=clamp((u-a/n)*b.env.length/25/.12),q=.8+.2*ease(p)+Math.sin(p*3.14)*.06;c.save();c.translate(TL.tam?540:510,TL.tam&&b.say==='hayri'?1540:1375);c.scale(q,q);yaz(c,P[i].toLocaleUpperCase('tr'),0,0,82,i%2?'#ffd21f':'#fff',{st:24});c.restore()}
+  const p=clamp((u-a/n)*b.env.length/25/.12),q=.8+.2*ease(p)+Math.sin(p*3.14)*.06;c.save();c.translate(TL.tam?540:510,b.altY||(TL.tam&&b.say==='hayri'?1540:1375));c.scale(q,q);yaz(c,P[i].toLocaleUpperCase('tr'),0,0,82,i%2?'#ffd21f':'#fff',{st:24});c.restore()}
 function dikeySon(c,TL,d,t){
   if(TL.hizli)d=d*2.2+.12;const [A,B]=TL.sonKadro||[['rifat','gozluk'],['burak','panik']];
   const g=c.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#1a63c4');g.addColorStop(1,'#8f1d2c');c.fillStyle=g;c.fillRect(0,0,1080,1920);
