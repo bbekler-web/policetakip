@@ -78,3 +78,8 @@ kur('01', 'helva-tam', ['PATRON 40 DAKİKADIR', 'YAZIYOR...'], 'PATRON|NE YAZDI?
     ('Helva yaptım.', dict(cam='hayri@1.25', ara=.75, muzik='yok')),
     ('Abi ben ölmedim!', dict(cam='burak@1.9', ara=.2, shake=6)),
     ('Soğuyunca yeriz.', dict(cam='hayri@1.35', ara=1.0))], tam=True)
+# Instagram hali: aynı video, son ekranda takip çağrısı
+def instagram(ad):
+    J = json.loads((K / f'{ad}.json').read_text()); J['cagri'] = 'TAKİP ET, DEVAMI VAR!'
+    (K / f'{ad}-ig.json').write_text(json.dumps(J, ensure_ascii=False, indent=1))
+instagram('01-short-nokta')
