@@ -23,5 +23,12 @@
         "metin": "Triko iki yüz kırk dokuz doksan beş. Gömlek beş yüz doksan dokuz doksan beş. Sweat beş yüz doksan dokuz doksan beş. Mont iki bin dört yüz doksan dokuz doksan beş. Kaban üç bin dokuz yüz doksan dokuz doksan beş. İkincisi yüzde elli indirimli. Bu fırsatı kaçırmayın! Kampanya stoklarla sınırlıdır.",
         "dosya": "sesler/fiyatlar.mp3",
         "okunus": "Triko iki yüz kırk dokuz doksan beş. Gömlek beş yüz doksan dokuz doksan beş. Svit beş yüz doksan dokuz doksan beş. Mont iki bin dört yüz doksan dokuz doksan beş. Kaban üç bin dokuz yüz doksan dokuz doksan beş. İkincisi yüzde elli indirimli. Bu fırsatı kaçırmayın! Kampanya stoklarla sınırlıdır."
+    },
+    {
+        "id": "kampanya-sartlari-en",
+        "ad": "Kampanya şartları (İngilizce)",
+        "dil": "en-US",
+        "metin": "Campaign terms. The offer is valid on any two items of your choice in our store. The discount applies to the lower-priced item. Available while stocks last.",
+        "dosya": "sesler/kampanya-sartlari-en.mp3"
     }
 ]

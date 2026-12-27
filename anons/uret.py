@@ -8,7 +8,7 @@ import base64, json, os, subprocess, sys, tempfile, urllib.request
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parent
-SES = "tr-TR-Chirp3-HD-Kore"
+SES = "Chirp3-HD-Kore"
 # İki notalı "ding dong", kısa boşluk, ardından seviyesi eşitlenmiş konuşma
 FILTRE = (
     "aevalsrc='0.35*sin(2*PI*659*t)*exp(-3*t)"
@@ -18,10 +18,10 @@ FILTRE = (
 )
 
 
-def seslendir(metin, hedef):
+def seslendir(metin, hedef, dil="tr-TR"):
     govde = {
         "input": {"text": metin},
-        "voice": {"languageCode": "tr-TR", "name": SES},
+        "voice": {"languageCode": dil, "name": f"{dil}-{SES}"},
         "audioConfig": {"audioEncoding": "LINEAR16"},
     }
     basliklar = {"Content-Type": "application/json"}
@@ -42,5 +42,5 @@ def seslendir(metin, hedef):
 for a in json.loads((KOK / "anonslar.json").read_text("utf-8")):
     hedef = KOK / a["dosya"]
     if a.get("metin") and (a["id"] in sys.argv[1:] or (len(sys.argv) == 1 and not hedef.exists())):
-        seslendir(a.get("okunus", a["metin"]), hedef)  # okunus: telaffuz için farklı yazım
+        seslendir(a.get("okunus", a["metin"]), hedef, a.get("dil", "tr-TR"))  # okunus: telaffuz için farklı yazım
         print("üretildi:", hedef.name)
