@@ -6,9 +6,9 @@ ini_set('display_errors', '0');
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
-function bitir($kod, $mesaj) {
+function bitir($kod, $mesaj, $ek = []) {
     http_response_code($kod);
-    echo json_encode(['mesaj' => $mesaj], JSON_UNESCAPED_UNICODE);
+    echo json_encode(['mesaj' => $mesaj] + $ek, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
     exit;
 }
 
@@ -32,7 +32,10 @@ function alan($ad) {
 
 $sifre = is_file(__DIR__ . '/sifre.php') ? include __DIR__ . '/sifre.php' : '';
 if (!is_string($sifre) || $sifre === '') bitir(500, 'sifre.php dosyası sunucuda yok.');
-if (!hash_equals($sifre, alan('sifre'))) {
+// Mağaza cihazı şifreyi saklamaz; yalnızca yoklamaya yarayan, şifreden türetilmiş jetonu saklar.
+$jeton = hash_hmac('sha256', 'magaza-cihazi', $sifre);
+$yetki = alan('islem') === 'yokla' ? hash_equals($jeton, alan('jeton')) : hash_equals($sifre, alan('sifre'));
+if (!$yetki) {
     sleep(1);
     bitir(403, 'Şifre yanlış.');
 }
@@ -40,6 +43,53 @@ if (!hash_equals($sifre, alan('sifre'))) {
 // Aynı anda gelen iki istek birbirinin kaydını ezmesin.
 $kilit = @fopen(__DIR__ . '/sesler/.kilit', 'c');
 if (!$kilit || !flock($kilit, LOCK_EX)) bitir(500, 'sesler klasörüne yazılamıyor. Klasör iznini kontrol edin.');
+
+// --- Uzaktan yönetim: kumanda komut bırakır, mağaza cihazı birkaç saniyede bir alır ---
+// Dosya .php uzantılı ve exit ile başlar; tarayıcıdan okunamaz.
+const UZAK = __DIR__ . '/uzak.php', UZAK_BAS = "<?php exit; ?>\n";
+function uzakOku() {
+    $u = json_decode(substr((string) @file_get_contents(UZAK), strlen(UZAK_BAS)), true);
+    return is_array($u) ? $u : ['cihaz' => '', 'no' => 0, 'komutlar' => [], 'durum' => null, 'gorulme' => 0];
+}
+function uzakYaz($u) {
+    $v = UZAK_BAS . json_encode($u, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+    if (@file_put_contents(UZAK . '.tmp', $v) !== strlen($v) || !@rename(UZAK . '.tmp', UZAK)) bitir(500, 'Kaydedilemedi. anons klasörünün iznini kontrol edin.');
+}
+if (alan('islem') === 'cihaz-ac') {
+    // Son açılan cihaz geçerlidir; böylece iki cihaz aynı anonsu birlikte çalmaz.
+    $u = uzakOku();
+    $u['cihaz'] = bin2hex(random_bytes(8));
+    $u['durum'] = null;
+    uzakYaz($u);
+    bitir(200, 'Bu cihaz artık uzaktan yönetiliyor.', ['jeton' => $jeton, 'cihaz' => $u['cihaz']]);
+}
+if (alan('islem') === 'yokla') {
+    $u = uzakOku();
+    if ($u['cihaz'] === '' || !hash_equals($u['cihaz'], alan('cihaz'))) bitir(409, 'Uzaktan yönetim başka bir cihazda açıldı.');
+    $durum = strlen(alan('durum')) < 20000 ? json_decode(alan('durum'), true) : null;
+    $u['durum'] = is_array($durum) ? $durum : null;
+    $u['gorulme'] = time();
+    uzakYaz($u);
+    // son boşsa sayfa yeni açılmıştır, eski komutlar uygulanmaz. Bir dakikadan eski komut da geç çalınmaz.
+    $son = alan('son');
+    $yeni = $son === '' ? [] : array_values(array_filter($u['komutlar'], fn($k) => $k['no'] > (int) $son && $k['zaman'] > time() - 60));
+    clearstatcache();
+    $surum = @filemtime(__DIR__ . '/anonslar.json') . '-' . @filemtime(__DIR__ . '/muzik');
+    bitir(200, '', ['no' => $u['no'], 'komutlar' => $yeni, 'surum' => $surum]);
+}
+if (alan('islem') === 'durum') {
+    $u = uzakOku();
+    bitir(200, '', ['durum' => $u['durum'], 'once' => $u['gorulme'] ? time() - $u['gorulme'] : null]);
+}
+if (alan('islem') === 'komut') {
+    if (!in_array(alan('tur'), ['cal', 'durdur', 'tekrar-kapat', 'radyo-ac', 'radyo-kapat', 'gec', 'ayar'], true)) bitir(400, 'Geçersiz komut.');
+    $u = uzakOku();
+    if ($u['gorulme'] < time() - 20) bitir(409, 'Mağaza cihazı bağlı değil, komut gönderilmedi.');
+    $u['komutlar'][] = ['no' => ++$u['no'], 'zaman' => time(), 'tur' => alan('tur'), 'id' => substr(alan('id'), 0, 200), 'deger' => substr(alan('deger'), 0, 20)];
+    $u['komutlar'] = array_slice($u['komutlar'], -20);
+    uzakYaz($u);
+    bitir(200, 'Gönderildi', ['no' => $u['no']]);
+}
 
 $listeYolu = __DIR__ . '/anonslar.json';
 $liste = json_decode((string) @file_get_contents($listeYolu), true);

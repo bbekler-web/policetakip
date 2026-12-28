@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mağaza Kumandası</title>
+<style>
+:root{--bg:#f4f4f5;--kart:#fff;--yazi:#1c1c1e;--soluk:#5c5c63;--cizgi:#dcdce0;--kirmizi:#c8102e;--koyu:#1c1c1e}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--yazi);font:16px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+header{background:var(--koyu);color:#fff;border-bottom:4px solid var(--kirmizi);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:19px;font-weight:600;margin:0}
+main{max-width:640px;margin:auto;padding:16px 16px 110px}
+h2{font-size:17px;font-weight:600;margin:26px 0 10px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:48px;padding:8px 18px;border:1px solid #b9b9c0;border-radius:6px;background:var(--kart)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--kirmizi);outline-offset:2px}
+.ana{background:var(--kirmizi);border-color:var(--kirmizi);color:#fff;font-weight:600}
+header button{min-height:40px;background:none;border-color:#77777e}
+#baglanti{padding:12px 14px;border-radius:6px;background:#fff3cd;font-weight:600}
+#baglanti.iyi{background:#e2f3e8}
+.kutu{background:var(--kart);border:1px solid var(--cizgi);border-radius:6px;padding:14px}
+.sira{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sira>*{flex:1 1 130px}
+#sarki{color:var(--soluk);margin:0 0 12px;overflow-wrap:anywhere}
+label{display:grid;gap:4px;font-size:14px;color:var(--soluk)}
+input[type=range]{width:100%;min-height:36px;accent-color:var(--kirmizi)}
+select,input[type=password]{width:100%;min-height:48px;padding:8px 12px;border:1px solid #b9b9c0;border-radius:6px;background:var(--kart);color:var(--yazi)}
+#liste{display:grid;gap:10px}
+.a{display:flex;align-items:center;gap:12px}
+.a div{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}
+.a small{display:block;font-weight:400;font-size:14px;color:var(--kirmizi)}
+.a.calan{border-color:var(--kirmizi);background:#fdf1f3}
+footer{position:fixed;left:0;right:0;bottom:0;background:var(--kart);border-top:1px solid var(--cizgi);padding:12px 16px}
+footer div{max-width:608px;margin:auto;display:flex;gap:12px;align-items:center}
+#mesaj{flex:1}
+</style>
+</head>
+<body>
+<header><h1>Mağaza Kumandası</h1><button id="cikis" hidden>Çıkış</button></header>
+<main>
+  <form id="giris" class="kutu" hidden>
+    <label>Şifre <input type="password" id="sifre" autocomplete="current-password" required></label>
+    <p id="girisHata" role="alert"></p>
+    <button class="ana" style="width:100%">Giriş</button>
+  </form>
+  <div id="panel" hidden>
+    <div id="baglanti" role="status">Bağlanıyor…</div>
+    <h2>Radyo</h2>
+    <div class="kutu">
+      <p id="sarki"></p>
+      <div class="sira"><button id="radyo" class="ana">Radyoyu başlat</button><button id="gec">Sonraki şarkı</button></div>
+      <div class="sira" style="margin-top:14px">
+        <label>Müzik sesi <input type="range" id="muzikSes" min="0" max="100"></label>
+        <label>Anons sesi <input type="range" id="anonsSes" min="0" max="100"></label>
+      </div>
+    </div>
+    <h2>Anonslar</h2>
+    <div class="sira" style="margin-bottom:12px">
+      <label>Otomatik tekrar <select id="ara"><option value="0">Kapalı</option><option value="5">5 dakikada bir</option><option value="10">10 dakikada bir</option><option value="15">15 dakikada bir</option><option value="30">30 dakikada bir</option><option value="60">Saatte bir</option></select></label>
+      <label>Her seferinde <select id="tekrar"><option value="1">1 kez</option><option value="2">2 kez</option><option value="3">3 kez</option></select></label>
+    </div>
+    <div id="liste"></div>
+    <p><a href="./">Anons ve şarkı ekle / sil</a></p>
+  </div>
+</main>
+<footer id="alt" hidden><div><span id="mesaj" role="status"></span><button id="durdur" class="ana">Anonsları durdur</button></div></footer>
+<script>
+const $ = id => document.getElementById(id);
+const AYARLAR = ['muzikSes', 'anonsSes', 'ara', 'tekrar'];
+let sifre = '', durum = null, bagli = false, liste = [], bekleyen = 0, dokunulan = {}, zamanlayici;
+try { sifre = localStorage.getItem('kumandaSifre') || ''; } catch {}
+
+async function iste(alanlar) {
+  const v = new FormData();
+  for (const k in alanlar) v.set(k, alanlar[k]);
+  v.set('sifre', sifre);
+  let y, c;
+  try { y = await fetch('api.php', { method: 'POST', body: v, signal: AbortSignal.timeout(10000) }); c = await y.json(); }
+  catch { throw new Error('Siteye ulaşılamadı. İnternetinizi kontrol edin.'); }
+  if (!y.ok) throw Object.assign(new Error(c.mesaj), { kod: y.status });
+  return c;
+}
+async function komut(tur, id = '', deger = '') {
+  $('mesaj').textContent = 'Gönderiliyor…';
+  try { bekleyen = (await iste({ islem: 'komut', tur, id, deger })).no; $('mesaj').textContent = 'Mağazaya iletiliyor…'; }
+  catch (h) { $('mesaj').textContent = h.message; }
+}
+function ekran(giris) {
+  $('giris').hidden = !giris;
+  for (const e of ['panel', 'alt', 'cikis']) $(e).hidden = giris;
+}
+function ciz() {
+  const acik = bagli && durum && durum.hazir;
+  $('baglanti').className = acik ? 'iyi' : '';
+  $('baglanti').textContent = !bagli ? 'Mağaza cihazı bağlı değil. Mağazadaki bilgisayarda anons sayfası açık ve uzaktan yönetim etkin olmalı.'
+    : !durum.hazir ? 'Mağaza cihazı bağlı ama ses kapalı. Mağazada biri sayfaya bir kez tıklamalı.' : 'Mağaza cihazı bağlı';
+  document.querySelectorAll('#panel button, #panel select, #panel input, #durdur').forEach(e => { e.disabled = !acik; });
+  if (durum) {
+    $('radyo').textContent = durum.radyo ? 'Radyoyu durdur' : 'Radyoyu başlat';
+    $('sarki').textContent = durum.radyo ? `Çalıyor: ${durum.sarki}` : durum.sarkiSayisi ? `Radyo kapalı, ${durum.sarkiSayisi} şarkı hazır` : 'Radyoda henüz şarkı yok.';
+    $('gec').disabled ||= !durum.radyo;
+    // Yeni değiştirilen ayar, mağaza uygulayana kadar geri zıplamasın.
+    for (const id of AYARLAR) if (document.activeElement !== $(id) && !(dokunulan[id] > Date.now() - 8000)) $(id).value = durum[id];
+  }
+  for (const o of $('liste').children) {
+    const id = o.dataset.id, p = durum && (durum.plan || []).find(x => x.id === id), calan = !!durum && bagli && durum.calan === id;
+    o.classList.toggle('calan', calan);
+    o.querySelector('small').textContent = !bagli ? '' : [calan && 'Şu an çalıyor', p && `Sonraki: ${new Date(p.sonraki).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}`].filter(Boolean).join(' · ');
+    o.querySelector('.kapat').hidden = !p;
+  }
+}
+async function listeYukle() {
+  try {
+    const yeni = await (await fetch('anonslar.json', { cache: 'no-store' })).json();
+    if (JSON.stringify(yeni) === JSON.stringify(liste)) return;
+    liste = yeni;
+  } catch { return; }
+  $('liste').replaceChildren(...liste.map(a => {
+    const o = document.createElement('div'), ad = document.createElement('div'), kapat = document.createElement('button'), cal = document.createElement('button');
+    o.className = 'a kutu'; o.dataset.id = a.id;
+    ad.textContent = a.ad; ad.append(document.createElement('small'));
+    kapat.className = 'kapat'; kapat.textContent = 'Tekrarı kapat'; kapat.setAttribute('aria-label', `${a.ad} tekrarını kapat`);
+    kapat.onclick = () => komut('tekrar-kapat', a.id);
+    cal.className = 'ana'; cal.textContent = 'Çal'; cal.setAttribute('aria-label', `${a.ad} anonsunu çal`);
+    cal.onclick = () => komut('cal', a.id);
+    o.append(ad, kapat, cal);
+    return o;
+  }));
+}
+async function tazele() {
+  clearTimeout(zamanlayici);
+  if (!sifre) { ekran(true); return; }
+  try {
+    const c = await iste({ islem: 'durum' });
+    durum = c.durum; bagli = !!durum && c.once !== null && c.once < 20;
+    if (bekleyen && durum && durum.son >= bekleyen) { bekleyen = 0; $('mesaj').textContent = 'Mağazada uygulandı'; }
+    ekran(false);
+    await listeYukle();
+    ciz();
+  } catch (h) {
+    if (h.kod === 403) { cik(); $('girisHata').textContent = h.message; return; }
+    if (!$('panel').hidden) { bagli = false; ciz(); $('baglanti').textContent = h.message; }
+    else { ekran(true); $('girisHata').textContent = h.message; }
+  }
+  if (!document.hidden) zamanlayici = setTimeout(tazele, 2500);
+}
+function cik() {
+  sifre = '';
+  try { localStorage.removeItem('kumandaSifre'); } catch {}
+  clearTimeout(zamanlayici); ekran(true);
+}
+$('giris').onsubmit = async e => {
+  e.preventDefault();
+  $('girisHata').textContent = '';
+  sifre = $('sifre').value.trim();
+  await tazele();
+  if (sifre && !$('panel').hidden) { $('sifre').value = ''; try { localStorage.setItem('kumandaSifre', sifre); } catch {} }
+};
+$('cikis').onclick = cik;
+$('radyo').onclick = () => komut(durum.radyo ? 'radyo-kapat' : 'radyo-ac');
+$('gec').onclick = () => komut('gec');
+$('durdur').onclick = () => komut('durdur');
+for (const id of AYARLAR) $(id).onchange = () => { dokunulan[id] = Date.now(); komut('ayar', id, $(id).value); $(id).blur(); };
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tazele(); });
+tazele();
+</script>
+</body>
+</html>

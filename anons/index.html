@@ -12,6 +12,8 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var
 header{background:var(--koyu);color:#fff;border-bottom:4px solid var(--kirmizi)}
 header .en{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px}
 h1{font-size:21px;font-weight:600;margin:0}
+#uzakUyari{position:fixed;z-index:2;top:14px;left:50%;transform:translateX(-50%);max-width:90vw;box-shadow:0 4px 16px rgb(0 0 0/.3);min-height:44px;padding:8px 16px;border:0;border-radius:4px;background:#ffd54a;color:#1c1c1e;font-weight:600}
+#uzakBilgi{margin-left:auto;font-size:14px;color:#cfcfd4}
 #saat{text-align:right;font-size:14px;color:#cfcfd4;font-variant-numeric:tabular-nums}
 #saat b{display:block;font-size:20px;line-height:1.2;font-weight:600;color:#fff}
 main{flex:1;padding-block:8px 40px!important;margin-top:0!important}
@@ -75,6 +77,8 @@ footer .en{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-
 <body>
 <header><div class="en">
   <h1>Mağaza Anons Sistemi</h1>
+  <button id="uzakUyari" hidden>Uzaktan yönetim için buraya tıklayın</button>
+  <div id="uzakBilgi" hidden>Uzaktan yönetim açık</div>
   <div id="saat"></div>
 </div></header>
 <main class="en">
@@ -88,7 +92,7 @@ footer .en{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-
   <h2>Anonslar</h2>
   <div id="liste" class="izgara"></div>
   <details id="yonet">
-    <summary>Anons ve şarkı ekle / sil</summary>
+    <summary>Yönetim: anons, şarkı, uzaktan kumanda</summary>
     <label id="sifreAlan">Şifre <input type="password" id="sifre" autocomplete="current-password"></label>
     <h3>Anons ekle</h3>
     <form id="ekle">
@@ -103,6 +107,9 @@ footer .en{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-
       <button class="dugme" id="sarkiGonder">Radyoya ekle</button>
     </form>
     <ul id="sarkiListe"></ul>
+    <h3>Uzaktan yönetim</h3>
+    <p class="not" style="margin-top:0">Hoparlöre bağlı mağaza bilgisayarında açın. Sonra telefonunuzdan <a href="kumanda.html">kumanda.html</a> sayfasıyla yönetin.</p>
+    <button class="dugme" id="uzakAc" style="margin:0 16px 16px">Bu cihazı uzaktan yönet</button>
   </details>
 </main>
 <footer>
@@ -175,7 +182,8 @@ function kontrol() {
   }
 }
 // Tarayıcı arka plandaki sekmede zamanlayıcıları yavaşlatır; worker bundan etkilenmez.
-new Worker(URL.createObjectURL(new Blob(['setInterval(() => postMessage(0), 1000)']))).onmessage = kontrol;
+let saniye = 0;
+new Worker(URL.createObjectURL(new Blob(['setInterval(() => postMessage(0), 1000)']))).onmessage = () => { kontrol(); if (++saniye % 2 === 0) yokla(); };
 
 // Ses önce listedeki yolda, sonra sesler/ içinde, sonra index.html'in yanında aranır.
 function yollar(a) {
@@ -456,6 +464,80 @@ function saat() {
   $('saat').replaceChildren(b, t.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' }));
 }
 saat(); setInterval(saat, 1000);
+// --- Uzaktan yönetim: mağaza cihazı komutları alır ve durumunu bildirir ---
+let uzak = null, uzakSon = '', uzakSurum = '', yoklaniyor = false;
+try { uzak = JSON.parse(localStorage.getItem('uzak')); } catch {}
+// Tarayıcı, sayfaya bir kez dokunulmadan ses çalmaya izin vermez.
+const sesHazir = () => navigator.userActivation ? navigator.userActivation.hasBeenActive : true;
+
+function uzakGoster() {
+  $('uzakUyari').hidden = !uzak || sesHazir();
+  $('uzakBilgi').hidden = !uzak || !sesHazir();
+  $('uzakAc').textContent = uzak ? 'Uzaktan yönetimi kapat' : 'Bu cihazı uzaktan yönet';
+}
+function uzakKaydet(u) {
+  uzak = u; uzakSon = '';
+  try { if (u) localStorage.setItem('uzak', JSON.stringify(u)); else localStorage.removeItem('uzak'); } catch {}
+  uzakGoster();
+}
+$('uzakUyari').onclick = () => setTimeout(uzakGoster);
+document.addEventListener('pointerup', () => setTimeout(uzakGoster));
+$('uzakAc').onclick = async () => {
+  if (uzak) { uzakKaydet(null); return; }
+  if (!sifreVar()) return;
+  const v = new FormData();
+  v.set('islem', 'cihaz-ac'); v.set('sifre', $('sifre').value);
+  try {
+    const y = await fetch('api.php', { method: 'POST', body: v }), c = await y.json();
+    if (!y.ok) throw new Error(c.mesaj);
+    uzakKaydet({ jeton: c.jeton, cihaz: c.cihaz });
+    $('durum').textContent = c.mesaj;
+  } catch (h) { $('durum').textContent = h.message; }
+};
+async function uygula(k) {
+  if (k.tur === 'cal') {
+    let a = liste.find(x => x.id === k.id);
+    if (!a) { await yukle(); a = liste.find(x => x.id === k.id); }
+    if (!a) return;
+    if (aralik()) plan.set(a.id, Date.now());
+    cal(a);
+  } else if (k.tur === 'durdur') $('durdur').onclick();
+  else if (k.tur === 'tekrar-kapat') planiKaldir(k.id);
+  else if (k.tur === 'radyo-ac') { if (!radyo) await $('radyoAc').onclick(); }
+  else if (k.tur === 'radyo-kapat') { if (radyo) radyoDur(); }
+  else if (k.tur === 'gec') { if (radyo) sonraki(); }
+  else if (k.tur === 'ayar' && ['ara', 'tekrar', 'muzikSes', 'anonsSes'].includes(k.id)) {
+    const e = $(k.id), eski = e.value;
+    e.value = k.deger;
+    if (e.value !== k.deger) { e.value = eski; return; }
+    if (k.id === 'ara') e.onchange(); else if (e.oninput) e.oninput();
+  }
+}
+async function yokla() {
+  if (!uzak || yoklaniyor) return;
+  yoklaniyor = true;
+  let hemen = false;
+  const kimlik = uzak, v = new FormData();
+  v.set('islem', 'yokla'); v.set('jeton', uzak.jeton); v.set('cihaz', uzak.cihaz); v.set('son', uzakSon);
+  v.set('durum', JSON.stringify({
+    hazir: sesHazir(), son: Number(uzakSon) || 0, calan: aktif, radyo, sarki: radyo ? sarkiAdi(calan) : '', sarkiSayisi: sarkilar.length,
+    plan: [...plan].map(([id, son]) => ({ id, sonraki: son + aralik() })),
+    ara: $('ara').value, tekrar: $('tekrar').value, muzikSes: $('muzikSes').value, anonsSes: $('anonsSes').value,
+  }));
+  try {
+    const y = await fetch('api.php', { method: 'POST', body: v, signal: AbortSignal.timeout(10000) }), c = await y.json();
+    if (uzak !== kimlik) return;
+    if (y.status === 403 || y.status === 409) { uzakKaydet(null); $('durum').textContent = `${y.status === 403 ? 'Şifre değişmiş.' : c.mesaj} Bu cihazda uzaktan yönetim kapandı.`; return; }
+    if (!y.ok) return;
+    for (const k of c.komutlar) await uygula(k);
+    uzakSon = String(c.no);
+    hemen = c.komutlar.length > 0; // kumanda sonucu beklemeden görsün
+    if (uzakSurum && uzakSurum !== c.surum) { await yukle(); await sarkilariYukle(); }
+    uzakSurum = c.surum;
+  } catch {} finally { yoklaniyor = false; }
+  if (hemen) yokla();
+}
+uzakGoster();
 yukle();
 sarkilariYukle();
 </script>

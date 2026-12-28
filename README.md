@@ -14,3 +14,7 @@ Siteyi sonradan güncellerken `anonslar.json` ve `sesler/` üzerine yazmayın; s
 ### Radyo
 
 `muzik/` klasöründeki her ses dosyası radyoda karışık sırayla çalar; dosya adı şarkı adıdır. Şarkılar siteden ya da hosting panelinden eklenebilir. Anons sırasında müzik kısılır. `.user.ini` yükleme sınırını 32 MB yapar.
+
+### Uzaktan yönetim
+
+Mağaza bilgisayarında `index.html` açılıp Yönetim bölümünden "Bu cihazı uzaktan yönet" denir. Sonra `kumanda.html` herhangi bir telefondan şifreyle açılır. Komutlar `uzak.php` dosyası üzerinden gider (sunucuda oluşur, depoya eklenmez); klasör yazılabilir olmalıdır.
