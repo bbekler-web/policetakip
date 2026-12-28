@@ -44,5 +44,48 @@
         "dil": "en-US",
         "metin": "Sweaters, two hundred forty-nine ninety-five. Shirts, five hundred ninety-nine ninety-five. Sweatshirts, five hundred ninety-nine ninety-five. Jackets, two thousand four hundred ninety-nine ninety-five. Coats, three thousand nine hundred ninety-nine ninety-five. Get fifty percent off the second item. Don't miss this offer! Available while stocks last.",
         "dosya": "sesler/fiyatlar-en.mp3"
+    },
+    {
+        "id": "tesvik-kombin",
+        "ad": "Kombin önerisi",
+        "metin": "Kombininizi tamamlayın! Gömleğinizin yanına triko, montunuzun yanına sweat seçin. İkinci ürüne yüzde elli indirim sizi bekliyor.",
+        "dosya": "sesler/tesvik-kombin.mp3",
+        "okunus": "Kombininizi tamamlayın! Gömleğinizin yanına triko, montunuzun yanına svit seçin. İkinci ürüne yüzde elli indirim sizi bekliyor."
+    },
+    {
+        "id": "tesvik-ikinci",
+        "ad": "İkinciyi de seçin",
+        "metin": "Bir ürün seçtiniz mi? İkincisini de şimdi seçin, yüzde elli indirimden yararlanın.",
+        "dosya": "sesler/tesvik-ikinci.mp3"
+    },
+    {
+        "id": "tesvik-arkadas",
+        "ad": "Arkadaşınla al",
+        "metin": "Arkadaşınızla birlikte alışveriş yapın! Birer ürün seçin, ikinci üründeki yüzde elli indirimi paylaşın.",
+        "dosya": "sesler/tesvik-arkadas.mp3"
+    },
+    {
+        "id": "tesvik-hediye",
+        "ad": "Hediye fırsatı",
+        "metin": "Kendinize alırken sevdiklerinizi de unutmayın. İkinci ürüne yüzde elli indirim, hediye için güzel bir fırsat!",
+        "dosya": "sesler/tesvik-hediye.mp3"
+    },
+    {
+        "id": "tesvik-deneyin",
+        "ad": "Denemeden geçmeyin",
+        "metin": "Beğendiğiniz ürünü denemeden geçmeyin. Satış danışmanlarımız size yardımcı olmak için burada.",
+        "dosya": "sesler/tesvik-deneyin.mp3"
+    },
+    {
+        "id": "tesvik-kis",
+        "ad": "Kışa hazır mısınız",
+        "metin": "Kışa hazır mısınız? Mont ve kabanlarımızı görmeden ayrılmayın. İkinci ürüne yüzde elli indirim devam ediyor.",
+        "dosya": "sesler/tesvik-kis.mp3"
+    },
+    {
+        "id": "tesvik-kasa",
+        "ad": "Kasaya geçmeden",
+        "metin": "Kasaya geçmeden önce bir kez daha bakın. İkinci ürününüz yüzde elli indirimli!",
+        "dosya": "sesler/tesvik-kasa.mp3"
     }
 ]
