@@ -18,3 +18,5 @@ Siteyi sonradan güncellerken `anonslar.json` ve `sesler/` üzerine yazmayın; s
 ### Uzaktan yönetim
 
 Mağaza bilgisayarında `index.html` açılıp Yönetim bölümünden "Bu cihazı uzaktan yönet" denir. Sonra `kumanda.html` herhangi bir telefondan şifreyle açılır. Komutlar `uzak.php` dosyası üzerinden gider (sunucuda oluşur, depoya eklenmez); klasör yazılabilir olmalıdır.
+
+`magaza-bilgisayari/Magaza-Anons-Baslat.bat` Windows Başlangıç klasörüne koyulursa sayfa açılışta kendiliğinden, ses izniyle açılır.

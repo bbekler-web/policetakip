@@ -468,7 +468,13 @@ saat(); setInterval(saat, 1000);
 let uzak = null, uzakSon = '', uzakSurum = '', yoklaniyor = false;
 try { uzak = JSON.parse(localStorage.getItem('uzak')); } catch {}
 // Tarayıcı, sayfaya bir kez dokunulmadan ses çalmaya izin vermez.
-const sesHazir = () => navigator.userActivation ? navigator.userActivation.hasBeenActive : true;
+// Başlatma dosyasıyla açılan tarayıcıda bu engel yoktur; ses motoru kendiliğinden çalışıyorsa anlarız.
+let otomatikSes = false;
+try {
+  const deneme = new AudioContext(), bak = () => { if (deneme.state === 'running') { otomatikSes = !navigator.userActivation?.hasBeenActive; deneme.close(); uzakGoster(); } };
+  deneme.onstatechange = bak; setTimeout(bak, 1000);
+} catch {}
+const sesHazir = () => otomatikSes || (navigator.userActivation ? navigator.userActivation.hasBeenActive : true);
 
 function uzakGoster() {
   $('uzakUyari').hidden = !uzak || sesHazir();
