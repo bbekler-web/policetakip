@@ -19,7 +19,7 @@ function odaArka(c,saat){
 }
 function grafik(c,x,y,s,yuzu){ // yuzu -1: arkadan görünür (yazı aynalı, çizgi yükselir), 1: önden (çizgi çakılır)
   c.save();c.translate(x,y);c.scale(s*(Math.abs(yuzu)<.04?.04:yuzu),s);shape(c,'#ffffff',rr(-160,-110,320,220,8),7);yaz(c,'SATIŞLAR',0,-78,34,INK);svg(c,'M-130 -50 L-130 82 L132 82',null,5);c.strokeStyle='#d8433f';c.lineWidth=11;c.lineJoin=c.lineCap='round';c.beginPath();for(const p of[[-116,-42],[-70,-26],[-34,-38],[10,16],[48,6],[112,68]])c.lineTo(...p);c.stroke();if(yuzu>0){c.beginPath();c.moveTo(82,70);c.lineTo(112,68);c.lineTo(104,38);c.stroke()}else{c.beginPath();c.moveTo(-90,-52);c.lineTo(-116,-42);c.lineTo(-104,-16);c.stroke()}c.restore()}
-function telefonCiz(c,x,y,r=0,s=1){c.save();c.translate(x,y);c.rotate(r);c.scale(s,s);shape(c,'#22242e',rr(-16,-30,32,60,7),4);c.fillStyle='#9fe3ff';c.fillRect(-11,-23,22,42);c.restore()}
+function telefonCiz(c,x,y,r=0,s=1,ekran='#9fe3ff'){c.save();c.translate(x,y);c.rotate(r);c.scale(s,s);shape(c,'#22242e',rr(-16,-30,32,60,7),4);c.fillStyle=ekran;c.fillRect(-11,-23,22,42);c.restore()}
 function kutu(c,x,y,s,dolu){c.save();c.translate(x,y);c.scale(s,s);if(dolu)for(let i=0;i<4;i++)telefonCiz(c,-48+i*32,-66,(i-1.5)*.13);shape(c,'#c98d47',poly(-86,-62,86,-62,76,34,-76,34));shape(c,'#fff',rr(-62,-42,124,44,6),4);yaz(c,'TELEFON',0,-19,24,INK);c.restore()}
 function yarim(c,x,y,s=1){c.save();c.translate(x,y);c.scale(s,s);shape(c,'#d99a4e',c=>{c.moveTo(0,-26);c.ellipse(0,0,36,26,0,-1.57,1.57,true);c.lineTo(5,14);c.lineTo(-5,4);c.lineTo(5,-8);c.closePath()},4);c.fillStyle='#5a3216';for(const[a,b]of[[-20,-6],[-12,10],[-10,-14]]){c.beginPath();c.arc(a,b,4,0,7);c.fill()}c.restore()}
 function tabakCiz(c,x,y,n){
@@ -57,7 +57,8 @@ function odaSahne(c,TL,b,t,k,door){
   if(b.omuz)for(const e of l)if(e[0]==='burak'){e[1].x+=vur*58;e[1].rot+=vur*.13}
   const cz=([id,q])=>{karakter(c,id,q.x,ayak(q),olcek(q),q,t);if(q.ek?.includes('kutu'))kutu(c,q.x-30,ayak(q)-330,1,!(b.telefonlar==='topla'&&d<1.2));
     if(q.ek?.includes('yarim')){const X=q.x-60-(q.tabak||0)*90,Y=ayak(q)-330;yarim(c,X+8,Y-22,1.5);shape(c,'#fff',ell(X,Y+6,92,15),4);shape(c,'#f3bd97',rr(X+48,Y-2,46,26,13),4)}
-    if(q.ek?.includes('tel')){const X=q.x+(id==='rifat'?-6:4),Y=ayak(q)-318,T=`rgb(${RES[id+'_on_bas'].ten||'240,176,130'})`;telefonCiz(c,X,Y,-.08,1.75);for(let i=0;i<4;i++)shape(c,T,rr(X+13,Y-14+i*16,26,16,8),4);shape(c,T,rr(X-42,Y+2,24,34,11),4)}
+    if(q.ek?.includes('tel')){const X=q.x+(id==='rifat'?-6:4),Y=ayak(q)-318,T=`rgb(${RES[id+'_on_bas'].ten||'240,176,130'})`;const geldi=id==='burak'&&b.davetGeldi!=null&&d>b.davetGeldi;telefonCiz(c,X,Y,-.08,1.75,b.davetGeldi==null?undefined:geldi?'#fff3a8':'#3a4252');for(let i=0;i<4;i++)shape(c,T,rr(X+13,Y-14+i*16,26,16,8),4);shape(c,T,rr(X-42,Y+2,24,34,11),4);
+      if(geldi){const p=clamp((d-b.davetGeldi)/.2),s=ease(p)*(1+Math.sin(p*3.14)*.15);c.save();c.translate(X+26,Y-52);c.scale(s,s);shape(c,'#e0252f',ell(0,0,19,19),5);yaz(c,'1',0,2,28,'#fff');c.restore()}}
     if(q.ek?.includes('uyku'))for(let i=0;i<3;i++){const p=(t*.45+i/3+q.x*.01)%1;c.globalAlpha=Math.sin(p*3.14);yaz(c,'Z',q.x+70+p*60+Math.sin(p*9)*10,500-p*150,30+p*38,'#cfe3ff',{st:9});c.globalAlpha=1}};
   l.filter(e=>e[1].layer!=='front').forEach(cz);
   const B=l.find(e=>e[0]==='burak');if(O.grafik==='el'&&B){const x=B[1].x,y=668,s=b.cevir?-Math.cos(clamp((d-.15)/.45)*3.1416):(O.yuzu||-1);grafik(c,x,y,1,s);for(const m of[-1,1])if(Math.abs(s)>.5)for(let i=0;i<3;i++)shape(c,`rgb(${RES.burak_on_bas.ten||'240,176,130'})`,rr(x+m*158-17,y-28+i*19,34,19,9),4)}
