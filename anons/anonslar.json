@@ -30,5 +30,19 @@
         "dil": "en-US",
         "metin": "Campaign terms. The offer is valid on any two items of your choice in our store. The discount applies to the lower-priced item. Available while stocks last.",
         "dosya": "sesler/kampanya-sartlari-en.mp3"
+    },
+    {
+        "id": "kampanya-en",
+        "ad": "2. ürüne %50 indirim (İngilizce)",
+        "dil": "en-US",
+        "metin": "Fifty percent off the second item. The offer is valid on all products.",
+        "dosya": "sesler/kampanya-en.mp3"
+    },
+    {
+        "id": "fiyatlar-en",
+        "ad": "Fiyatlar (İngilizce)",
+        "dil": "en-US",
+        "metin": "Sweaters, two hundred forty-nine ninety-five. Shirts, five hundred ninety-nine ninety-five. Sweatshirts, five hundred ninety-nine ninety-five. Jackets, two thousand four hundred ninety-nine ninety-five. Coats, three thousand nine hundred ninety-nine ninety-five. Get fifty percent off the second item. Don't miss this offer! Available while stocks last.",
+        "dosya": "sesler/fiyatlar-en.mp3"
     }
 ]
