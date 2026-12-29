@@ -85,9 +85,10 @@ function davet(c,b,t){ // Selin'in çıktısını aldığı toplantı daveti
   c.strokeStyle='#bbb';c.lineWidth=4;c.beginPath();c.moveTo(-530,150);c.lineTo(530,150);c.stroke();yaz(c,'Gönderen:',-530,260,64,'#555',{al:'left',w:700});
   const p=clamp((d-b.dur*b.ac)/.18);if(p>0){const s=lerp(2.4,1,ease(p));c.translate(170,260);c.scale(s,s);c.rotate(-.03);shape(c,'#ffd21f',rr(-250,-78,500,156,16),7);yaz(c,'BURAK',0,4,112,'#d8232f',{st:14})}else{c.fillStyle='#bbb';c.beginPath();c.roundRect(-110,232,420,56,12);c.fill()}
   c.restore()}
-function kapak2(c){
+const KAPAK2={tr:['5 DAKİKA','9 SAAT!','İMDAT!'],en:['5 MINUTES','9 HOURS!','HELP!'],de:['5 MINUTEN','9 STUNDEN!','HILFE!'],es:['5 MINUTOS','¡9 HORAS!','¡SOCORRO!']};
+function kapak2(c,dil='tr'){const[K1,K2,K3]=KAPAK2[dil],sig=(s,p)=>{c.font=`900 ${p}px Inter`;return Math.min(p,p*800/c.measureText(s).width)};
   c.setTransform(1,0,0,1,0,0);ZUM=.8;const g=c.createRadialGradient(1330,560,60,1330,560,1300);g.addColorStop(0,'#ffb443');g.addColorStop(.35,'#8a3b5e');g.addColorStop(1,'#120f38');c.fillStyle=g;c.fillRect(0,0,1920,1080);
   karakter(c,'rifat',1640,1790,2.2,BOS({poz:'kizgin',yonu:-1,lx:-.7}),1);karakter(c,'burak',1090,1840,2.3,BOS({poz:'panik',lx:.4,ek:['ter']}),1);
   c.save();c.translate(1400,1010);c.scale(3,3);tabakCiz(c,0,0,'yarim');mumCiz(c,0,-32,26,1,1.3);c.restore();
-  c.save();c.translate(475,215);c.rotate(-.04);yaz(c,'5 DAKİKA',0,0,152,'#fff',{st:42});c.strokeStyle=INK;c.lineCap='round';c.lineWidth=46;c.beginPath();c.moveTo(-380,35);c.lineTo(380,-35);c.stroke();c.strokeStyle='#e8232f';c.lineWidth=26;c.beginPath();c.moveTo(-380,35);c.lineTo(380,-35);c.stroke();c.restore();
-  yaz(c,'9 SAAT!',470,475,184,'#ffd21f',{st:50});c.save();c.translate(400,820);c.rotate(-.04);shape(c,'#d8232f',rr(-340,-80,680,160,34),9);yaz(c,'İMDAT! 🕯️',0,3,86);c.restore()}
+  c.save();c.translate(475,215);c.rotate(-.04);yaz(c,K1,0,0,sig(K1,152),'#fff',{st:42});c.strokeStyle=INK;c.lineCap='round';c.lineWidth=46;c.beginPath();c.moveTo(-380,35);c.lineTo(380,-35);c.stroke();c.strokeStyle='#e8232f';c.lineWidth=26;c.beginPath();c.moveTo(-380,35);c.lineTo(380,-35);c.stroke();c.restore();
+  yaz(c,K2,470,475,sig(K2,184),'#ffd21f',{st:50});c.save();c.translate(400,820);c.rotate(-.04);shape(c,'#d8232f',rr(-340,-80,680,160,34),9);yaz(c,K3+' 🕯️',0,3,86);c.restore()}

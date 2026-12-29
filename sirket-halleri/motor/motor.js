@@ -209,7 +209,7 @@ function ciz(c,TL,t){
   if(t>TL.sure-.6){c.fillStyle=`rgba(0,0,0,${clamp((t-TL.sure+.6)/.6)})`;c.fillRect(0,0,1920,1080)}
 }
 function kapak(c,TL){ // YouTube küçük resmi
-  if(TL.no===2)return kapak2(c);
+  if(TL.no===2)return kapak2(c,TL.dil);
   if(TL.kapak)return kapakDeneme(c,TL.kapak);
   c.setTransform(1,0,0,1,0,0);ZUM=.8;const g=c.createLinearGradient(0,0,1920,1080);g.addColorStop(0,'#12397c');g.addColorStop(1,'#d8232f');c.fillStyle=g;c.fillRect(0,0,1920,1080);
   c.save();c.translate(1330,520);c.fillStyle='#ffffff16';for(let i=0;i<14;i++){c.rotate(Math.PI/7);c.beginPath();c.moveTo(0,0);c.lineTo(1900,-160);c.lineTo(1900,160);c.fill()}c.restore();
