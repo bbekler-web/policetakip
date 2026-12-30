@@ -197,4 +197,4 @@ def main():
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', cik / f'{no}.sessiz.mp4', '-i', cik / f'{no}.wav', '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
                     '-ar', '48000', '-ac', '2', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', cik / f'sirket-halleri-{no}.mp4'], check=True)
     print('Hazır:', cik / f'sirket-halleri-{no}.mp4')
-main()
+if __name__ == '__main__': main()

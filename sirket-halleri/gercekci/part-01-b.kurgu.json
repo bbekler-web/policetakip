@@ -1,0 +1,73 @@
+{
+ "bant": "OFİS İŞLERİ • PART 1",
+ "son": "PART 2 YAKINDA",
+ "video": "cikti/part-01-1.mp4",
+ "cikti": "ofis-isleri-01-b.mp4",
+ "parca": [
+  [
+   0.15,
+   10.95,
+   1
+  ],
+  [
+   11.2,
+   14.2,
+   2
+  ],
+  [
+   14.2,
+   15.04,
+   0.6
+  ]
+ ],
+ "altyazi": [
+  [
+   0.1,
+   1.07,
+   "Rıfat Bey,"
+  ],
+  [
+   1.1,
+   2.47,
+   "zam konuşacaktık."
+  ],
+  [
+   3.7,
+   4.77,
+   "Konuşalım evladım."
+  ],
+  [
+   4.75,
+   5.92,
+   "Konuşmak bedava."
+  ],
+  [
+   6.18,
+   7.97,
+   "Üç yıldır aynı maaşı alıyorum!"
+  ],
+  [
+   8.42,
+   9.72,
+   "İstikrar evladım."
+  ],
+  [
+   9.73,
+   10.92,
+   "Herkes veremez."
+  ],
+  [
+   12.4,
+   13.9,
+   "Çay paralı oldu."
+  ]
+ ],
+ "bekle": 2.2,
+ "dublaj": {
+  "kim": "hayri",
+  "metin": "Çay paralı oldu.",
+  "an": 12.4,
+  "ses": 0.9,
+  "hz": 48000
+ }
+}
