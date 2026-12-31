@@ -1,71 +1,71 @@
 {
  "bant": "OFİS İŞLERİ • PART 2",
  "son": "KİRACI ARKADAŞINA GÖNDER",
- "video": "cikti/part-02-1.mp4",
+ "video": "cikti/part-02-2d.mp4",
  "cikti": "ofis-isleri-02.mp4",
  "parca": [
   [
-   0.0,
-   8.12,
+   0,
+   9.45,
    1
   ],
   [
-   9.3,
-   10.4,
+   9.667,
+   11.0,
    1
   ],
   [
-   10.79,
-   13.9,
+   11.125,
+   14.0,
    1
   ]
  ],
  "altyazi": [
   [
-   0.0,
-   0.71,
+   0,
+   0.87,
    "Rıfat Bey,"
   ],
   [
-   0.94,
-   2.44,
+   0.98,
+   2.59,
    "kiram iki katına çıktı!"
   ],
   [
-   2.92,
-   3.92,
+   2.88,
+   4.04,
    "Ne güzel evladım,"
   ],
   [
-   3.98,
-   4.94,
+   4.12,
+   5.26,
    "evin değerlenmiş."
   ],
   [
-   5.04,
-   6.14,
+   5.33,
+   6.72,
    "Ev benim değil ki!"
   ],
   [
-   6.24,
-   7.19,
-   "Maaş da benim değil!"
+   6.86,
+   8.09,
+   "Maaş da benim değil,"
   ],
   [
-   7.34,
-   8.11,
-   "Şirketin."
+   8.46,
+   9.43,
+   "şirketin."
   ],
   [
-   8.22,
-   9.21,
+   9.58,
+   10.75,
    "Şirket kimin?"
   ],
   [
-   10.4,
-   12.02,
+   11.38,
+   13.1,
    "Biz de merak ediyoruz."
   ]
  ],
- "bekle": 1.5
+ "bekle": 1.3
 }
