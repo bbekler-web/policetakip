@@ -1,0 +1,71 @@
+{
+ "bant": "OFİS İŞLERİ • YILBAŞI ÖZEL",
+ "son": "EVDE OTURAN ARKADAŞINA GÖNDER",
+ "video": "cikti/yilbasi-1d.mp4",
+ "cikti": "ofis-isleri-yilbasi.mp4",
+ "parca": [
+  [
+   0,
+   13.42,
+   1
+  ]
+ ],
+ "altyazi": [
+  [
+   0,
+   1.0,
+   "Burak,"
+  ],
+  [
+   1.3,
+   2.75,
+   "yılbaşında ne yapıyorsun?"
+  ],
+  [
+   3.05,
+   4.38,
+   "Evdeyim Rıfat Bey,"
+  ],
+  [
+   4.42,
+   5.18,
+   "dinleniyorum."
+  ],
+  [
+   5.24,
+   6.02,
+   "Harika!"
+  ],
+  [
+   6.1,
+   7.4,
+   "Sabaha rapor lazım."
+  ],
+  [
+   7.47,
+   8.27,
+   "Ama yarın tatil!"
+  ],
+  [
+   8.33,
+   8.93,
+   "Biliyorum."
+  ],
+  [
+   8.97,
+   10.2,
+   "Trafik de yok!"
+  ],
+  [
+   10.55,
+   11.98,
+   "Yeni yıla girdik,"
+  ],
+  [
+   12.05,
+   13.38,
+   "mesaiden çıkamadık."
+  ]
+ ],
+ "bekle": 1.4
+}
